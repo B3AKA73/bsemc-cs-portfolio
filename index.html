@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bea Kate D. Dulagan | CS001, CS102 & CS105 Portfolio</title>
+  <title>ParaVen — Bea Kate D. Dulagan | CS001, CS102 & CS105 Portfolio</title>
   <!-- Tailwind CSS CDN for zero-build GitHub Pages deployment -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -19,73 +19,118 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            brand: {
-              50: '#fff1f2',
-              100: '#ffe4e6',
-              200: '#fecdd3',
-              500: '#f43f5e',
-              600: '#e11d48',
-              700: '#be123c',
-            }
+            navy: {
+              950: '#030c23',
+              900: '#071536',
+              850: '#0b1e4a',
+              800: '#10285e',
+            },
+            mint: '#04e2b9',
+            rosepop: '#ff9fbe',
+            ice: '#e7f1ff',
           }
         }
       }
     };
   </script>
   <style>
+    :root {
+      --bg-base: #030c23;
+      --bg-card: rgba(7, 21, 54, 0.88);
+      --bg-elevated: rgba(11, 30, 74, 0.72);
+      --accent-mint: #04e2b9;
+      --accent-pink: #ff9fbe;
+      --text-ice: #e7f1ff;
+      --text-muted: rgba(231, 241, 255, 0.72);
+      --border-subtle: rgba(231, 241, 255, 0.14);
+      --border-mint: rgba(4, 226, 185, 0.28);
+    }
+
     html { scroll-behavior: smooth; }
-    body { background-color: #f8fafc; color: #0f172a; }
-    .terminal-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .terminal-scroll::-webkit-scrollbar-track { background: #0f172a; }
-    .terminal-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(4, 226, 185, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(255, 159, 190, 0.08), transparent 38%);
+      color: var(--text-ice);
+    }
+
+    .card-surface {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+    }
+    .card-surface:hover {
+      border-color: rgba(4, 226, 185, 0.34);
+    }
+
+    .terminal-box {
+      background-color: #020817;
+      border: 1px solid rgba(4, 226, 185, 0.25);
+      box-shadow: inset 0 0 24px rgba(3, 12, 35, 0.9);
+    }
+
+    .terminal-scroll::-webkit-scrollbar,
     .code-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .code-scroll::-webkit-scrollbar-track { background: #1e293b; }
-    .code-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 9999px; }
+    .terminal-scroll::-webkit-scrollbar-track,
+    .code-scroll::-webkit-scrollbar-track { background: #030c23; }
+    .terminal-scroll::-webkit-scrollbar-thumb,
+    .code-scroll::-webkit-scrollbar-thumb { background: rgba(4, 226, 185, 0.35); border-radius: 9999px; }
+
+    select option {
+      background-color: #071536;
+      color: #e7f1ff;
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-brand-100 selection:text-brand-700">
+<body class="antialiased selection:bg-[#04e2b9] selection:text-[#030c23]">
 
   <!-- Top Navigation & Hero Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+  <header class="bg-[#030c23]/95 backdrop-blur-md border-b border-[#e7f1ff]/15 sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm shadow-sm">PV</span>
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">Bea Kate D. Dulagan</h1>
-          <span class="hidden md:inline-block text-xs font-medium px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">ParaVen</span>
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-[#04e2b9] to-[#ff9fbe] text-[#030c23] font-extrabold text-sm shadow-sm">PV</span>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[#e7f1ff]">Bea Kate D. Dulagan</h1>
+          <span class="hidden md:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#ff9fbe]/15 text-[#ff9fbe] border border-[#ff9fbe]/35">ParaVen</span>
         </div>
-        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-          BS Entertainment &amp; Multimedia Computing (Gamification &amp; Design) • CIIT College of Arts and Technology
+        <p class="text-xs sm:text-sm text-[#e7f1ff]/70 mt-0.5">
+          BS in Entertainment and Multimedia Computing (Gamification &amp; Design) • CIIT College of Arts and Technology • AY 2026–2027
         </p>
       </div>
-      <div class="flex items-center gap-2 self-start sm:self-auto">
-        <button onclick="toggleDeployModal(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
-          <svg class="w-3.5 h-3.5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/></svg>
-          Host on GitHub Pages
+
+      <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+        <a href="https://drive.google.com/drive/u/0/folders/1txK3j1Ot1KpjOaAFFyWzXZ7quc2TC4yP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-[#04e2b9] text-[#030c23] hover:brightness-110 transition shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.71 3.5L1.15 15l3.43 6 6.55-11.5L7.71 3.5zm1.72 0l6.56 11.5h6.86L16.29 3.5H9.43zm6.14 12.5H2.43l-1.28 2.25L4.57 21h14.86l3.42-5H15.57z"/></svg>
+          Open Google Drive Archive
+        </a>
+        <button onclick="toggleDeployModal(true)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[#071536] text-[#e7f1ff] border border-[#e7f1ff]/20 hover:border-[#ff9fbe]/60 hover:text-[#ff9fbe] transition">
+          <svg class="w-3.5 h-3.5 text-[#ff9fbe]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/></svg>
+          GitHub Pages
         </button>
       </div>
     </div>
 
     <!-- Course Filter Bar -->
-    <div class="bg-slate-50/90 border-t border-slate-100">
+    <div class="bg-[#071536]/80 border-t border-[#e7f1ff]/10">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Course Filter">
-          <button onclick="filterCourse('ALL')" data-filter="ALL" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white shadow-sm transition">
-            All Courses (5)
+          <button onclick="filterCourse('ALL')" data-filter="ALL" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-[#04e2b9] text-[#030c23] shadow-sm transition">
+            All Courses
           </button>
-          <button onclick="filterCourse('CS102')" data-filter="CS102" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:border-brand-300 hover:text-brand-600 transition">
-            CS102 • Java &amp; C++
+          <button onclick="filterCourse('CS001')" data-filter="CS001" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#030c23]/80 text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#ff9fbe]/50 hover:text-[#ff9fbe] transition">
+            CS001 • Intro to Computing
           </button>
-          <button onclick="filterCourse('CS105')" data-filter="CS105" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:border-brand-300 hover:text-brand-600 transition">
-            CS105 • SQL &amp; Database
+          <button onclick="filterCourse('CS102')" data-filter="CS102" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#030c23]/80 text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#ff9fbe]/50 hover:text-[#ff9fbe] transition">
+            CS102 • Programming 1
           </button>
-          <button onclick="filterCourse('CS001')" data-filter="CS001" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:border-brand-300 hover:text-brand-600 transition">
-            CS001 • Computing &amp; Lab
+          <button onclick="filterCourse('CS105')" data-filter="CS105" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#030c23]/80 text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#ff9fbe]/50 hover:text-[#ff9fbe] transition">
+            CS105 • Info Management
           </button>
         </div>
         <div class="relative w-full sm:w-56">
-          <input id="searchInput" type="text" oninput="applySearch()" placeholder="Search projects, SQL, Java..." class="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100" />
-          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+          <input id="searchInput" type="text" oninput="applySearch()" placeholder="Search Java, C++, SQL, BMI..." class="w-full pl-8 pr-3 py-1.5 text-xs bg-[#030c23] text-[#e7f1ff] placeholder-[#e7f1ff]/45 border border-[#e7f1ff]/20 rounded-lg focus:outline-none focus:border-[#04e2b9]" />
+          <svg class="w-3.5 h-3.5 text-[#04e2b9] absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
         </div>
       </div>
     </div>
@@ -94,30 +139,47 @@
   <!-- Main Content -->
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
 
-    <!-- Compact Intro Banner -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="space-y-1.5">
-        <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-600 uppercase tracking-wider">
-          <span class="w-2 h-2 rounded-full bg-brand-600"></span>
-          Interactive Coursework Showcase • AY 2026–2027
+    <!-- Hero & Direct Google Drive Folders Banner -->
+    <section class="card-surface rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div class="space-y-2.5">
+        <div class="inline-flex items-center gap-2 text-xs font-bold text-[#04e2b9] uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-[#04e2b9] animate-pulse"></span>
+          Interactive Coursework Portfolio • Live Outputs &amp; Source Archives
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Run &amp; Inspect Live Coursework Outputs</h2>
-        <p class="text-sm text-slate-600 max-w-2xl">
-          Every project below reproduces the actual logic, console outputs, relational queries, and data trackers built across <strong>CS001</strong>, <strong>CS102</strong>, and <strong>CS105</strong>—testable directly in your browser.
+        <h2 class="text-xl sm:text-2xl font-bold text-[#e7f1ff]">Run &amp; Inspect Coursework Outputs in Real Time</h2>
+        <p class="text-sm text-[#e7f1ff]/75 max-w-2xl leading-relaxed">
+          Explore executable simulations of my <span class="text-[#ff9fbe] font-semibold">CS102 Java &amp; C++</span> programs, query my <span class="text-[#04e2b9] font-semibold">CS105 3NF relational database</span>, and inspect <span class="text-[#ff9fbe] font-semibold">CS001 computing tools</span>—or open the original submissions directly on Google Drive.
         </p>
+
+        <!-- Direct Course Folder Pills -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <a href="https://drive.google.com/drive/folders/17rs51h4f9t-sKl-tqVJ2YexZ1nV13Qco" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#ff9fbe]/12 text-[#ff9fbe] border border-[#ff9fbe]/35 hover:bg-[#ff9fbe]/20 transition">
+            <span>📁 CS001 Folder</span>
+            <span class="opacity-75">↗</span>
+          </a>
+          <a href="https://drive.google.com/drive/folders/1jTaAaY3u_IJxoAMd9uaBKndjwig3qhDO" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#04e2b9]/12 text-[#04e2b9] border border-[#04e2b9]/35 hover:bg-[#04e2b9]/20 transition">
+            <span>📁 CS102 Folder</span>
+            <span class="opacity-75">↗</span>
+          </a>
+          <a href="https://drive.google.com/drive/folders/1KLVhPPvM-sVeCDQHfB623wTbno6CzFVc" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#ff9fbe]/12 text-[#ff9fbe] border border-[#ff9fbe]/35 hover:bg-[#ff9fbe]/20 transition">
+            <span>📁 CS105 Folder</span>
+            <span class="opacity-75">↗</span>
+          </a>
+        </div>
       </div>
-      <div class="grid grid-cols-3 gap-2 shrink-0 text-center">
-        <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2.5">
-          <div class="text-lg font-bold text-slate-900">Java/C++</div>
-          <div class="text-[11px] text-slate-500">CS102 Apps</div>
+
+      <div class="grid grid-cols-3 gap-2.5 shrink-0 text-center">
+        <div class="bg-[#030c23]/90 border border-[#04e2b9]/30 rounded-xl px-3.5 py-3">
+          <div class="text-base sm:text-lg font-extrabold text-[#04e2b9]">Java &amp; C++</div>
+          <div class="text-[11px] text-[#e7f1ff]/65 mt-0.5">CS102 Apps</div>
         </div>
-        <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2.5">
-          <div class="text-lg font-bold text-slate-900">7 Tables</div>
-          <div class="text-[11px] text-slate-500">CS105 3NF DB</div>
+        <div class="bg-[#030c23]/90 border border-[#ff9fbe]/30 rounded-xl px-3.5 py-3">
+          <div class="text-base sm:text-lg font-extrabold text-[#ff9fbe]">7 Tables</div>
+          <div class="text-[11px] text-[#e7f1ff]/65 mt-0.5">CS105 3NF DB</div>
         </div>
-        <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2.5">
-          <div class="text-lg font-bold text-slate-900">159 Units</div>
-          <div class="text-[11px] text-slate-500">CS001 Lab</div>
+        <div class="bg-[#030c23]/90 border border-[#04e2b9]/30 rounded-xl px-3.5 py-3">
+          <div class="text-base sm:text-lg font-extrabold text-[#04e2b9]">159 Units</div>
+          <div class="text-[11px] text-[#e7f1ff]/65 mt-0.5">CS001 Lab</div>
         </div>
       </div>
     </section>
@@ -125,40 +187,52 @@
     <!-- =================================================================== -->
     <!-- PROJECT 1: CS102 PERSONAL BUDGET TRACKER (JAVA FINAL PROJECT)       -->
     <!-- =================================================================== -->
-    <article data-course="CS102" data-keywords="java personal budget tracker csv console chart arrays file io" class="project-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <article data-course="CS102" data-keywords="java personal budget tracker csv console chart arrays file io" class="project-card card-surface rounded-2xl shadow-lg overflow-hidden transition">
+      <div class="p-5 sm:p-6 border-b border-[#e7f1ff]/10 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
-          <div class="flex flex-wrap items-center gap-2 mb-1">
-            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">CS102 • Final Project</span>
-            <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 font-mono">PersonalBudgetTracker.java</span>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#ff9fbe]/15 text-[#ff9fbe] border border-[#ff9fbe]/35">CS102 • Final Project</span>
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-[#04e2b9]/15 text-[#04e2b9] border border-[#04e2b9]/30">PersonalBudgetTracker.java</span>
           </div>
-          <h3 class="text-lg sm:text-xl font-bold text-slate-900">Personal Budget Tracker (Java Console Simulator)</h3>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Parallel arrays, validated input helpers, weekly/monthly aggregation, ASCII bar charts (<code class="text-brand-600">#</code> = ~5%), and CSV persistence.
+          <h3 class="text-lg sm:text-xl font-bold text-[#e7f1ff]">Personal Budget Tracker (Java Console Simulator)</h3>
+          <p class="text-xs sm:text-sm text-[#e7f1ff]/70 mt-0.5">
+            Parallel arrays, range-validated input helpers, weekly/monthly subtotals, live ASCII bar charts (<code class="text-[#04e2b9]">#</code> = ~5%), and CSV export.
           </p>
         </div>
-        <div class="flex items-center gap-2 self-start">
-          <button onclick="resetBudgetDemo()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-            Reset Sample Data
+        <div class="flex flex-wrap items-center gap-2 self-start">
+          <button onclick="downloadBudgetCsv()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#04e2b9] text-[#030c23] hover:brightness-110 transition">
+            ↓ Download budget_data.csv
           </button>
-          <button onclick="toggleCode('budgetCode')" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-slate-700 hover:border-brand-300 hover:text-brand-600 transition">
+          <button onclick="resetBudgetDemo()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#030c23] text-[#e7f1ff]/85 border border-[#e7f1ff]/20 hover:border-[#ff9fbe]/50 hover:text-[#ff9fbe] transition">
+            Reset
+          </button>
+          <button onclick="toggleCode('budgetCode')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#030c23] text-[#04e2b9] border border-[#04e2b9]/30 hover:bg-[#04e2b9]/10 transition">
             &lt;/&gt; Java Code
           </button>
         </div>
       </div>
 
+      <!-- Direct Drive Links Bar -->
+      <div class="px-5 sm:px-6 py-2.5 bg-[#030c23]/70 border-b border-[#e7f1ff]/10 flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-[#e7f1ff]/55 font-semibold uppercase tracking-wider text-[11px]">Drive Files:</span>
+        <a href="https://drive.google.com/file/d/1MQfSyraHSxiKwHLqFG6X3UjpQNBL8Nk2/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md bg-[#071536] text-[#04e2b9] border border-[#04e2b9]/25 hover:border-[#04e2b9] transition font-mono text-[11px]">PersonalBudgetTracker.java ↗</a>
+        <a href="https://drive.google.com/file/d/1K103h47fOnHjwkiINB0Fob8bPiMOJs8R/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md bg-[#071536] text-[#e7f1ff]/85 border border-[#e7f1ff]/15 hover:border-[#ff9fbe] hover:text-[#ff9fbe] transition text-[11px]">Documentation PDF ↗</a>
+        <a href="https://drive.google.com/file/d/1fxkxNOpuJJIbFf6EqXfPKLql6ETecbg_/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md bg-[#071536] text-[#e7f1ff]/85 border border-[#e7f1ff]/15 hover:border-[#ff9fbe] hover:text-[#ff9fbe] transition text-[11px]">Presentation Slides ↗</a>
+        <a href="https://drive.google.com/file/d/1jH6kX_DmIZT4tEDtIf0BdWNj84c80sOX/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md bg-[#071536] text-[#ff9fbe] border border-[#ff9fbe]/30 hover:bg-[#ff9fbe]/15 transition text-[11px]">Recorded Demo (.mp4) ↗</a>
+      </div>
+
       <!-- Interactive Controls + Live Terminal Output -->
       <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left: Add Expense Form (Replicating Option 1 of Java CLI) -->
-        <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200/80 p-4 space-y-3">
+        <!-- Left: Add Expense Form -->
+        <div class="lg:col-span-5 bg-[#030c23]/80 rounded-xl border border-[#e7f1ff]/15 p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Menu [1] Add New Expense</h4>
-            <span id="budgetEntryCounter" class="text-[11px] font-mono text-slate-500">Entries: 6 / 50</span>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#ff9fbe]">Menu [1] Add New Expense</h4>
+            <span id="budgetEntryCounter" class="text-[11px] font-mono text-[#04e2b9]">Entries: 6 / 50</span>
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Category (1–5)</label>
-            <select id="btCategory" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500">
+            <label class="block text-xs font-medium text-[#e7f1ff]/75 mb-1">Category (1–5)</label>
+            <select id="btCategory" class="w-full px-3 py-2 text-xs bg-[#071536] text-[#e7f1ff] border border-[#e7f1ff]/20 rounded-lg focus:outline-none focus:border-[#04e2b9]">
               <option value="Food">1. Food</option>
               <option value="Transport">2. Transport</option>
               <option value="Bills & Utilities">3. Bills &amp; Utilities</option>
@@ -169,32 +243,32 @@
 
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Period Type</label>
-              <select id="btPeriod" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500">
+              <label class="block text-xs font-medium text-[#e7f1ff]/75 mb-1">Period Type</label>
+              <select id="btPeriod" class="w-full px-3 py-2 text-xs bg-[#071536] text-[#e7f1ff] border border-[#e7f1ff]/20 rounded-lg focus:outline-none focus:border-[#04e2b9]">
                 <option value="WEEKLY">WEEKLY</option>
                 <option value="MONTHLY">MONTHLY</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Day Number (1–31)</label>
-              <input id="btDay" type="number" min="1" max="31" value="12" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500" />
+              <label class="block text-xs font-medium text-[#e7f1ff]/75 mb-1">Day Number (1–31)</label>
+              <input id="btDay" type="number" min="1" max="31" value="12" class="w-full px-3 py-2 text-xs bg-[#071536] text-[#e7f1ff] border border-[#e7f1ff]/20 rounded-lg focus:outline-none focus:border-[#04e2b9]" />
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Amount (₱ &gt; 0)</label>
-              <input id="btAmount" type="number" step="0.01" min="0.01" value="185.00" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500" />
+              <label class="block text-xs font-medium text-[#e7f1ff]/75 mb-1">Amount (₱ &gt; 0)</label>
+              <input id="btAmount" type="number" step="0.01" min="0.01" value="185.00" class="w-full px-3 py-2 text-xs bg-[#071536] text-[#e7f1ff] border border-[#e7f1ff]/20 rounded-lg focus:outline-none focus:border-[#04e2b9]" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-600 mb-1">Note / Description</label>
-              <input id="btNote" type="text" value="Lunch combo" placeholder="e.g., Jeepney fare" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500" />
+              <label class="block text-xs font-medium text-[#e7f1ff]/75 mb-1">Note / Description</label>
+              <input id="btNote" type="text" value="Lunch combo" placeholder="e.g., Jeepney fare" class="w-full px-3 py-2 text-xs bg-[#071536] text-[#e7f1ff] border border-[#e7f1ff]/20 rounded-lg focus:outline-none focus:border-[#04e2b9]" />
             </div>
           </div>
 
-          <div id="btValidationMsg" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5"></div>
+          <div id="btValidationMsg" class="hidden text-xs text-[#ff9fbe] bg-[#ff9fbe]/10 border border-[#ff9fbe]/35 rounded-lg px-2.5 py-1.5"></div>
 
-          <button onclick="addBudgetExpense()" class="w-full py-2.5 px-4 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition">
+          <button onclick="addBudgetExpense()" class="w-full py-2.5 px-4 rounded-lg bg-[#04e2b9] hover:brightness-110 text-[#030c23] text-xs font-bold shadow-sm transition">
             + Record Expense &amp; Refresh Output
           </button>
         </div>
@@ -202,45 +276,45 @@
         <!-- Right: Java Console Output Tabs -->
         <div class="lg:col-span-7 flex flex-col">
           <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
-            <button onclick="setBudgetTab('itemized')" data-btab="itemized" class="btab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">
+            <button onclick="setBudgetTab('itemized')" data-btab="itemized" class="btab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#04e2b9] text-[#030c23] transition">
               [2] Itemized &amp; Subtotals
             </button>
-            <button onclick="setBudgetTab('weekly')" data-btab="weekly" class="btab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            <button onclick="setBudgetTab('weekly')" data-btab="weekly" class="btab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#030c23] text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#04e2b9]/50 transition">
               [3] Weekly Total
             </button>
-            <button onclick="setBudgetTab('monthly')" data-btab="monthly" class="btab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            <button onclick="setBudgetTab('monthly')" data-btab="monthly" class="btab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#030c23] text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#04e2b9]/50 transition">
               [4] Monthly Overview
             </button>
-            <button onclick="setBudgetTab('chart')" data-btab="chart" class="btab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            <button onclick="setBudgetTab('chart')" data-btab="chart" class="btab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#030c23] text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#04e2b9]/50 transition">
               [5] Category Chart
             </button>
-            <button onclick="setBudgetTab('csv')" data-btab="csv" class="btab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            <button onclick="setBudgetTab('csv')" data-btab="csv" class="btab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#030c23] text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#04e2b9]/50 transition">
               [6] budget_data.csv
             </button>
           </div>
 
-          <div class="bg-slate-950 rounded-xl border border-slate-800 p-4 flex-1 flex flex-col">
-            <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-800">
+          <div class="terminal-box rounded-xl p-4 flex-1 flex flex-col">
+            <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#e7f1ff]/10">
               <div class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                <span class="ml-2 text-[11px] font-mono text-slate-400">java PersonalBudgetTracker</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#ff9fbe]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#e7f1ff]/40"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#04e2b9]"></span>
+                <span class="ml-2 text-[11px] font-mono text-[#e7f1ff]/60">java PersonalBudgetTracker</span>
               </div>
-              <span class="text-[11px] font-mono text-emerald-400">LIVE OUTPUT</span>
+              <span class="text-[11px] font-mono text-[#04e2b9] font-semibold">STDOUT LIVE</span>
             </div>
-            <pre id="budgetTerminal" class="terminal-scroll font-mono text-xs leading-relaxed text-slate-200 overflow-x-auto whitespace-pre max-h-72"></pre>
+            <pre id="budgetTerminal" class="terminal-scroll font-mono text-xs leading-relaxed text-[#e7f1ff] overflow-x-auto whitespace-pre max-h-72"></pre>
           </div>
         </div>
       </div>
 
       <!-- Collapsible Java Source Snippet -->
-      <div id="budgetCode" class="hidden border-t border-slate-200 bg-slate-900 p-5">
+      <div id="budgetCode" class="hidden border-t border-[#e7f1ff]/10 bg-[#020817] p-5">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-mono text-slate-300">PersonalBudgetTracker.java — Core Aggregation &amp; Chart Logic</span>
-          <button onclick="copySnippet('budgetJavaSource')" class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-200 hover:bg-slate-700">Copy Code</button>
+          <span class="text-xs font-mono text-[#ff9fbe]">PersonalBudgetTracker.java — Core Aggregation &amp; Chart Logic</span>
+          <button onclick="copySnippet('budgetJavaSource')" class="text-xs px-2.5 py-1 rounded bg-[#071536] text-[#04e2b9] border border-[#04e2b9]/30 hover:bg-[#04e2b9]/15">Copy Code</button>
         </div>
-        <pre id="budgetJavaSource" class="code-scroll font-mono text-xs text-emerald-300 overflow-x-auto leading-relaxed">static void displayCategoryChart() {
+        <pre id="budgetJavaSource" class="code-scroll font-mono text-xs text-[#04e2b9] overflow-x-auto leading-relaxed">static void displayCategoryChart() {
     if (entryCount == 0) {
         System.out.println("\n  No entries recorded yet.");
         return;
@@ -268,29 +342,35 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
       <!-- PROJECT 2: RPG BATTLE MIDTERM -->
-      <article data-course="CS102" data-keywords="cpp c++ rpg battle encounter midterm monster sword fireball evade" class="project-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-        <div class="p-5 border-b border-slate-100 flex items-start justify-between gap-2">
+      <article data-course="CS102" data-keywords="cpp c++ rpg battle encounter midterm monster sword fireball evade" class="project-card card-surface rounded-2xl shadow-lg overflow-hidden flex flex-col transition">
+        <div class="p-5 border-b border-[#e7f1ff]/10 flex items-start justify-between gap-2">
           <div>
-            <div class="flex flex-wrap items-center gap-2 mb-1">
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">CS102 • Midterm Practical</span>
-              <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 text-slate-700">Dulagan_RPG_Midterm.cpp</span>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#ff9fbe]/15 text-[#ff9fbe] border border-[#ff9fbe]/35">CS102 • Midterm Practical</span>
+              <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-[#04e2b9]/15 text-[#04e2b9]">Dulagan_RPG_Midterm.cpp</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900">RPG Battle Encounter</h3>
-            <p class="text-xs text-slate-500 mt-0.5">
-              Nested conditionals &amp; probability rolls: Flying enemies evade 70% of Sword attacks; Land enemies evade 70% of Fireballs.
+            <h3 class="text-lg font-bold text-[#e7f1ff]">RPG Battle Encounter</h3>
+            <p class="text-xs text-[#e7f1ff]/70 mt-0.5">
+              Nested conditionals &amp; evasion mechanics: Flying monsters evade 70% of Swords; Land monsters evade 70% of Fireballs.
             </p>
           </div>
-          <button onclick="toggleCode('rpgCode')" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-slate-700 hover:border-brand-300 hover:text-brand-600 transition">
+          <button onclick="toggleCode('rpgCode')" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#030c23] text-[#04e2b9] border border-[#04e2b9]/30 hover:bg-[#04e2b9]/10 transition">
             &lt;/&gt; C++
           </button>
         </div>
 
+        <div class="px-5 py-2 bg-[#030c23]/70 border-b border-[#e7f1ff]/10 flex flex-wrap items-center gap-2 text-[11px]">
+          <a href="https://drive.google.com/file/d/1AZUQ4F1LTB5idVUBNL36auWIJk8Xkhm-/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#04e2b9] hover:underline font-mono">Dulagan_RPG_Midterm.cpp ↗</a>
+          <span class="text-[#e7f1ff]/30">•</span>
+          <a href="https://drive.google.com/file/d/1NIqjI6Bzc9h_XUcnPwJHqd-jkqUPciL4/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#ff9fbe] hover:underline">RPG Test Record PDF ↗</a>
+        </div>
+
         <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
-          <div class="space-y-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+          <div class="space-y-3 bg-[#030c23]/80 p-3.5 rounded-xl border border-[#e7f1ff]/15">
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Monster Encounter</label>
-                <select id="rpgMonster" class="w-full px-2.5 py-2 text-xs bg-white border border-slate-200 rounded-lg">
+                <label class="block text-xs font-medium text-[#e7f1ff]/75 mb-1">Monster Encounter</label>
+                <select id="rpgMonster" class="w-full px-2.5 py-2 text-xs bg-[#071536] text-[#e7f1ff] border border-[#e7f1ff]/20 rounded-lg focus:outline-none focus:border-[#04e2b9]">
                   <option value="0">Random (1–3)</option>
                   <option value="1">1: Giant Bat (Flying)</option>
                   <option value="2">2: Wild Wolf (Land)</option>
@@ -298,8 +378,8 @@
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Player Action</label>
-                <select id="rpgAction" class="w-full px-2.5 py-2 text-xs bg-white border border-slate-200 rounded-lg">
+                <label class="block text-xs font-medium text-[#e7f1ff]/75 mb-1">Player Action</label>
+                <select id="rpgAction" class="w-full px-2.5 py-2 text-xs bg-[#071536] text-[#e7f1ff] border border-[#e7f1ff]/20 rounded-lg focus:outline-none focus:border-[#04e2b9]">
                   <option value="1">1: Sword Attack (20 dmg)</option>
                   <option value="2">2: Cast Fireball (30 dmg)</option>
                   <option value="3">3: Run Away</option>
@@ -308,30 +388,30 @@
             </div>
 
             <div class="flex items-center justify-between gap-2">
-              <label class="text-xs font-medium text-slate-600 flex items-center gap-1.5">
+              <label class="text-xs font-medium text-[#e7f1ff]/75 flex items-center gap-1.5">
                 Evade Roll (1–100):
-                <input id="rpgRollMode" type="checkbox" checked onchange="toggleRpgRollInput()" class="rounded text-brand-600 focus:ring-brand-500" />
-                <span class="text-[11px] text-slate-500">Randomize</span>
+                <input id="rpgRollMode" type="checkbox" checked onchange="toggleRpgRollInput()" class="accent-[#04e2b9] rounded" />
+                <span class="text-[11px] text-[#e7f1ff]/55">Randomize</span>
               </label>
-              <input id="rpgCustomRoll" type="number" min="1" max="100" value="45" disabled class="w-20 px-2.5 py-1 text-xs bg-slate-100 text-slate-400 border border-slate-200 rounded-lg font-mono" />
+              <input id="rpgCustomRoll" type="number" min="1" max="100" value="45" disabled class="w-20 px-2.5 py-1 text-xs bg-[#030c23] text-[#e7f1ff]/40 border border-[#e7f1ff]/15 rounded-lg font-mono" />
             </div>
 
-            <button onclick="runRpgBattle()" class="w-full py-2 px-4 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition">
+            <button onclick="runRpgBattle()" class="w-full py-2 px-4 rounded-lg bg-[#04e2b9] hover:brightness-110 text-[#030c23] text-xs font-bold shadow-sm transition">
               Execute Combat Turn
             </button>
           </div>
 
-          <div class="bg-slate-950 rounded-xl border border-slate-800 p-3.5">
-            <div class="text-[11px] font-mono text-slate-400 pb-1.5 mb-2 border-b border-slate-800 flex justify-between">
+          <div class="terminal-box rounded-xl p-3.5">
+            <div class="text-[11px] font-mono text-[#e7f1ff]/60 pb-1.5 mb-2 border-b border-[#e7f1ff]/10 flex justify-between">
               <span>./Dulagan_RPG_Midterm</span>
-              <span class="text-amber-400">11/11 Test Cases Verified</span>
+              <span class="text-[#ff9fbe]">11/11 Cases Passed</span>
             </div>
-            <pre id="rpgTerminal" class="font-mono text-xs text-slate-200 whitespace-pre-wrap leading-relaxed"></pre>
+            <pre id="rpgTerminal" class="font-mono text-xs text-[#e7f1ff] whitespace-pre-wrap leading-relaxed"></pre>
           </div>
         </div>
 
-        <div id="rpgCode" class="hidden border-t border-slate-200 bg-slate-900 p-4">
-          <pre class="code-scroll font-mono text-xs text-sky-300 overflow-x-auto leading-relaxed">int evadeRoll = rand() % 100 + 1;
+        <div id="rpgCode" class="hidden border-t border-[#e7f1ff]/10 bg-[#020817] p-4">
+          <pre class="code-scroll font-mono text-xs text-[#04e2b9] overflow-x-auto leading-relaxed">int evadeRoll = rand() % 100 + 1;
 if (action == 1) { // Sword Attack (20 dmg)
     int evadeChance = (monsterType == "Flying") ? 70 : 20;
     if (evadeRoll &lt;= evadeChance)
@@ -344,54 +424,68 @@ if (action == 1) { // Sword Attack (20 dmg)
         </div>
       </article>
 
-      <!-- PROJECT 3: ROCK PAPER SCISSORS -->
-      <article data-course="CS102" data-keywords="cpp c++ rock paper scissors boolean compound logic game" class="project-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-        <div class="p-5 border-b border-slate-100 flex items-start justify-between gap-2">
+      <!-- PROJECT 3: ROCK PAPER SCISSORS & CS102 LABS -->
+      <article data-course="CS102" data-keywords="cpp c++ rock paper scissors boolean compound logic game flow controls" class="project-card card-surface rounded-2xl shadow-lg overflow-hidden flex flex-col transition">
+        <div class="p-5 border-b border-[#e7f1ff]/10 flex items-start justify-between gap-2">
           <div>
-            <div class="flex flex-wrap items-center gap-2 mb-1">
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">CS102 • Lab Activity</span>
-              <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 text-slate-700">Dulagan_RockPaperScissors.cpp</span>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#ff9fbe]/15 text-[#ff9fbe] border border-[#ff9fbe]/35">CS102 • Lab Activities</span>
+              <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-[#04e2b9]/15 text-[#04e2b9]">Dulagan_RockPaperScissors.cpp</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900">Rock, Paper, Scissors</h3>
-            <p class="text-xs text-slate-500 mt-0.5">
-              Compound boolean expression evaluation (<code class="text-brand-600">&amp;&amp;</code>, <code class="text-brand-600">||</code>) against randomized computer moves.
+            <h3 class="text-lg font-bold text-[#e7f1ff]">Rock, Paper, Scissors &amp; Control Labs</h3>
+            <p class="text-xs text-[#e7f1ff]/70 mt-0.5">
+              Compound boolean condition evaluation (<code class="text-[#ff9fbe]">&amp;&amp;</code>, <code class="text-[#ff9fbe]">||</code>) against randomized computer selections.
             </p>
           </div>
-          <button onclick="toggleCode('rpsCode')" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-slate-700 hover:border-brand-300 hover:text-brand-600 transition">
+          <button onclick="toggleCode('rpsCode')" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#030c23] text-[#04e2b9] border border-[#04e2b9]/30 hover:bg-[#04e2b9]/10 transition">
             &lt;/&gt; C++
           </button>
         </div>
 
+        <div class="px-5 py-2 bg-[#030c23]/70 border-b border-[#e7f1ff]/10 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
+          <a href="https://drive.google.com/file/d/1Np8y32WfiJ7rh_xMOof0MHsSWG2IB-gI/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#04e2b9] hover:underline font-mono">RPS.cpp ↗</a>
+          <span class="text-[#e7f1ff]/30">•</span>
+          <a href="https://drive.google.com/file/d/1nEQMUAQjaOeSGSV3Ld9ObnthyaaLAI9T/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#ff9fbe]">RPS PDF ↗</a>
+          <span class="text-[#e7f1ff]/30">•</span>
+          <a href="https://drive.google.com/file/d/1i-u7tT2EtyHwG4GhxjjDLfMb8WPu7geb/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#ff9fbe]">Flow Controls ↗</a>
+          <span class="text-[#e7f1ff]/30">•</span>
+          <a href="https://drive.google.com/file/d/1dsnpm6Wrt2PdTx_otxRF3hBd4nKEdd86/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#ff9fbe]">Java Operators ↗</a>
+          <span class="text-[#e7f1ff]/30">•</span>
+          <a href="https://drive.google.com/file/d/1BwVVNKY-NdOMIaeWWiKgjz6wIqmFpiKw/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#ff9fbe]">IF Statement ↗</a>
+          <span class="text-[#e7f1ff]/30">•</span>
+          <a href="https://drive.google.com/file/d/1Sh0Y_CDJqNtgpaistlgic5PyS3Z-1AI8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#ff9fbe]">Basic C++ Lab ↗</a>
+        </div>
+
         <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
-          <div class="space-y-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+          <div class="space-y-3 bg-[#030c23]/80 p-3.5 rounded-xl border border-[#e7f1ff]/15">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-medium text-slate-600">Choose Your Move:</span>
-              <span id="rpsScore" class="font-mono text-slate-500">W: 0 | L: 0 | D: 0</span>
+              <span class="font-medium text-[#e7f1ff]/80">Choose Your Move:</span>
+              <span id="rpsScore" class="font-mono text-[#04e2b9] font-semibold">W: 0 | L: 0 | D: 0</span>
             </div>
             <div class="grid grid-cols-3 gap-2">
-              <button onclick="playRps(1)" class="py-2.5 px-2 rounded-lg bg-white border border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-xs font-semibold text-slate-800 transition shadow-sm">
+              <button onclick="playRps(1)" class="py-2.5 px-2 rounded-lg bg-[#071536] border border-[#e7f1ff]/20 hover:border-[#04e2b9] hover:text-[#04e2b9] text-xs font-bold text-[#e7f1ff] transition">
                 [1] Rock
               </button>
-              <button onclick="playRps(2)" class="py-2.5 px-2 rounded-lg bg-white border border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-xs font-semibold text-slate-800 transition shadow-sm">
+              <button onclick="playRps(2)" class="py-2.5 px-2 rounded-lg bg-[#071536] border border-[#e7f1ff]/20 hover:border-[#ff9fbe] hover:text-[#ff9fbe] text-xs font-bold text-[#e7f1ff] transition">
                 [2] Paper
               </button>
-              <button onclick="playRps(3)" class="py-2.5 px-2 rounded-lg bg-white border border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-xs font-semibold text-slate-800 transition shadow-sm">
+              <button onclick="playRps(3)" class="py-2.5 px-2 rounded-lg bg-[#071536] border border-[#e7f1ff]/20 hover:border-[#04e2b9] hover:text-[#04e2b9] text-xs font-bold text-[#e7f1ff] transition">
                 [3] Scissors
               </button>
             </div>
           </div>
 
-          <div class="bg-slate-950 rounded-xl border border-slate-800 p-3.5">
-            <div class="text-[11px] font-mono text-slate-400 pb-1.5 mb-2 border-b border-slate-800 flex justify-between">
+          <div class="terminal-box rounded-xl p-3.5">
+            <div class="text-[11px] font-mono text-[#e7f1ff]/60 pb-1.5 mb-2 border-b border-[#e7f1ff]/10 flex justify-between">
               <span>./Dulagan_RockPaperScissors</span>
-              <span class="text-emerald-400">STDOUT</span>
+              <span class="text-[#04e2b9]">STDOUT</span>
             </div>
-            <pre id="rpsTerminal" class="font-mono text-xs text-slate-200 whitespace-pre-wrap leading-relaxed"></pre>
+            <pre id="rpsTerminal" class="font-mono text-xs text-[#e7f1ff] whitespace-pre-wrap leading-relaxed"></pre>
           </div>
         </div>
 
-        <div id="rpsCode" class="hidden border-t border-slate-200 bg-slate-900 p-4">
-          <pre class="code-scroll font-mono text-xs text-sky-300 overflow-x-auto leading-relaxed">if (player == computer) {
+        <div id="rpsCode" class="hidden border-t border-[#e7f1ff]/10 bg-[#020817] p-4">
+          <pre class="code-scroll font-mono text-xs text-[#ff9fbe] overflow-x-auto leading-relaxed">if (player == computer) {
     cout &lt;&lt; "Result: It's a DRAW!\n";
 } else if ((player == 1 &amp;&amp; computer == 3) ||
            (player == 2 &amp;&amp; computer == 1) ||
@@ -407,103 +501,78 @@ if (action == 1) { // Sword Attack (20 dmg)
     <!-- =================================================================== -->
     <!-- PROJECT 4: CS105 PULSE & FRAME DIGITAL AGENCY DATABASE (SQL/ERD)    -->
     <!-- =================================================================== -->
-    <article data-course="CS105" data-keywords="sql mysql mariadb database erd 3nf joins subqueries dml rbac pulse frame agency" class="project-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <article data-course="CS105" data-keywords="sql mysql mariadb database erd 3nf joins subqueries dml rbac pulse frame agency" class="project-card card-surface rounded-2xl shadow-lg overflow-hidden transition">
+      <div class="p-5 sm:p-6 border-b border-[#e7f1ff]/10 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
-          <div class="flex flex-wrap items-center gap-2 mb-1">
-            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">CS105 • Information Management</span>
-            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 text-slate-700">sme_cs105 (MySQL / MariaDB)</span>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#ff9fbe]/15 text-[#ff9fbe] border border-[#ff9fbe]/35">CS105 • Information Management</span>
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-[#04e2b9]/15 text-[#04e2b9] border border-[#04e2b9]/30">sme_cs105 (MySQL / MariaDB)</span>
           </div>
-          <h3 class="text-lg sm:text-xl font-bold text-slate-900">Pulse &amp; Frame Digital — Agency Database &amp; SQL Query Runner</h3>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            3NF-normalized 7-table schema with RBAC security policies, multi-table joins, group aggregations, subqueries, and DML workflows.
+          <h3 class="text-lg sm:text-xl font-bold text-[#e7f1ff]">Pulse &amp; Frame Digital — Agency Database &amp; SQL Query Runner</h3>
+          <p class="text-xs sm:text-sm text-[#e7f1ff]/70 mt-0.5">
+            3NF-normalized 7-table schema with RBAC security policies, multi-table joins, workload aggregations, invoices, and DML scripts.
           </p>
         </div>
-        <button onclick="toggleCode('schemaDrawer')" class="self-start px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-slate-700 hover:border-brand-300 hover:text-brand-600 transition">
+        <button onclick="toggleCode('schemaDrawer')" class="self-start px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#030c23] text-[#ff9fbe] border border-[#ff9fbe]/35 hover:bg-[#ff9fbe]/15 transition">
           View 7 Tables &amp; RBAC Matrix
         </button>
       </div>
 
-      <!-- Collapsible 7-Table Schema + RBAC Matrix -->
-      <div id="schemaDrawer" class="hidden border-b border-slate-200 bg-slate-50 p-5 space-y-4">
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">3NF Relational Schema (7 Normalized Tables)</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-            <div class="bg-white p-3 rounded-xl border border-slate-200">
-              <div class="font-mono font-bold text-brand-600">Departments</div>
-              <div class="text-slate-500 mt-1 font-mono text-[11px]">PK department_id, department_name, lead_email</div>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-slate-200">
-              <div class="font-mono font-bold text-brand-600">Employees</div>
-              <div class="text-slate-500 mt-1 font-mono text-[11px]">PK employee_id, FK department_id, full_name, role_title</div>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-slate-200">
-              <div class="font-mono font-bold text-brand-600">Clients</div>
-              <div class="text-slate-500 mt-1 font-mono text-[11px]">PK client_id, company_name, industry, contact_email</div>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-slate-200">
-              <div class="font-mono font-bold text-brand-600">Campaigns</div>
-              <div class="text-slate-500 mt-1 font-mono text-[11px]">PK campaign_id, FK client_id, title, budget, status</div>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-slate-200">
-              <div class="font-mono font-bold text-brand-600">Deliverables</div>
-              <div class="text-slate-500 mt-1 font-mono text-[11px]">PK deliverable_id, FK campaign_id, asset_type, due_date, status</div>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-slate-200">
-              <div class="font-mono font-bold text-brand-600">DeliverableAssignments</div>
-              <div class="text-slate-500 mt-1 font-mono text-[11px]">PK assignment_id, FK deliverable_id, FK employee_id, hours_logged</div>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-slate-200 sm:col-span-2">
-              <div class="font-mono font-bold text-brand-600">Invoices</div>
-              <div class="text-slate-500 mt-1 font-mono text-[11px]">PK invoice_id, FK campaign_id, amount_due, payment_status, issued_date</div>
-            </div>
-          </div>
-        </div>
+      <!-- Direct Drive Links Bar for CS105 -->
+      <div class="px-5 sm:px-6 py-2.5 bg-[#030c23]/70 border-b border-[#e7f1ff]/10 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[11px]">
+        <span class="text-[#e7f1ff]/55 font-semibold uppercase tracking-wider">Drive Files:</span>
+        <a href="https://drive.google.com/file/d/1Mi_rJsMsgtlgGvy_DFaoy-GMCoCJr8VP/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#04e2b9] hover:underline font-mono">CS105 SQL Script PDF ↗</a>
+        <span class="text-[#e7f1ff]/30">•</span>
+        <a href="https://drive.google.com/file/d/1yAiiflBo0KD_vIBX9fPmW3zkgABBNZbp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#ff9fbe] hover:underline">SME DB Proposal Slides ↗</a>
+        <span class="text-[#e7f1ff]/30">•</span>
+        <a href="https://drive.google.com/file/d/1FeY30O-Pu0iY13HTftTu6EVcl55DGfAD/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#ff9fbe] hover:underline">Proposal Video (.mp4) ↗</a>
+        <span class="text-[#e7f1ff]/30">•</span>
+        <a href="https://drive.google.com/file/d/1KbOMwmOrFf8_MrDLwUC2SO0URUeOAoLd/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#04e2b9]">ERD Mapping ↗</a>
+        <span class="text-[#e7f1ff]/30">•</span>
+        <a href="https://drive.google.com/file/d/1oKRNk66bddfQmx9NesG17d1JavvSPQjI/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#04e2b9]">Joins &amp; Groups ↗</a>
+        <span class="text-[#e7f1ff]/30">•</span>
+        <a href="https://drive.google.com/file/d/1lZmmFC5rZWqv7f-yyirk5qQaF_ZK30LS/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#04e2b9]">Subqueries ↗</a>
+        <span class="text-[#e7f1ff]/30">•</span>
+        <a href="https://drive.google.com/file/d/1vXzQ0W4pHibXWQHzlq47-1AWKan2Pvy2/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#04e2b9]">DML Lab ↗</a>
+        <span class="text-[#e7f1ff]/30">•</span>
+        <a href="https://drive.google.com/file/d/1JA5-O9ejuj83FZTDKBOCZkF9_uWMo_S8/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#04e2b9]">Access Control RBAC ↗</a>
+        <span class="text-[#e7f1ff]/30">•</span>
+        <a href="https://drive.google.com/file/d/19XbduuHtkuElvEA1ldzYxP5ej25CX2fh/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#04e2b9]">Backup &amp; Recovery ↗</a>
+      </div>
 
+      <!-- Collapsible 7-Table Schema + RBAC Matrix -->
+      <div id="schemaDrawer" class="hidden border-b border-[#e7f1ff]/10 bg-[#030c23]/85 p-5 space-y-4">
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Role-Based Access Control (RBAC) Matrix</h4>
-          <div class="overflow-x-auto bg-white rounded-xl border border-slate-200">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-slate-100 text-slate-700 font-semibold">
-                <tr>
-                  <th class="px-3 py-2">Database Role</th>
-                  <th class="px-3 py-2">Clients &amp; Campaigns</th>
-                  <th class="px-3 py-2">Deliverables</th>
-                  <th class="px-3 py-2">Invoices</th>
-                  <th class="px-3 py-2">DDL / User Admin</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 font-mono text-[11px]">
-                <tr>
-                  <td class="px-3 py-2 font-semibold text-slate-900">System Administrator</td>
-                  <td class="px-3 py-2 text-emerald-600">ALL PRIVILEGES</td>
-                  <td class="px-3 py-2 text-emerald-600">ALL PRIVILEGES</td>
-                  <td class="px-3 py-2 text-emerald-600">ALL PRIVILEGES</td>
-                  <td class="px-3 py-2 text-emerald-600">GRANT / REVOKE / DDL</td>
-                </tr>
-                <tr>
-                  <td class="px-3 py-2 font-semibold text-slate-900">Account Manager</td>
-                  <td class="px-3 py-2 text-sky-700">SELECT, INSERT, UPDATE</td>
-                  <td class="px-3 py-2 text-sky-700">SELECT, INSERT, UPDATE</td>
-                  <td class="px-3 py-2 text-slate-600">SELECT</td>
-                  <td class="px-3 py-2 text-rose-500">DENIED</td>
-                </tr>
-                <tr>
-                  <td class="px-3 py-2 font-semibold text-slate-900">Creative Specialist</td>
-                  <td class="px-3 py-2 text-slate-600">SELECT</td>
-                  <td class="px-3 py-2 text-sky-700">SELECT, UPDATE (status)</td>
-                  <td class="px-3 py-2 text-rose-500">DENIED</td>
-                  <td class="px-3 py-2 text-rose-500">DENIED</td>
-                </tr>
-                <tr>
-                  <td class="px-3 py-2 font-semibold text-slate-900">Finance Officer</td>
-                  <td class="px-3 py-2 text-slate-600">SELECT</td>
-                  <td class="px-3 py-2 text-rose-500">DENIED</td>
-                  <td class="px-3 py-2 text-sky-700">SELECT, INSERT, UPDATE</td>
-                  <td class="px-3 py-2 text-rose-500">DENIED</td>
-                </tr>
-              </tbody>
-            </table>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#04e2b9] mb-2">3NF Relational Schema (7 Normalized Tables)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <div class="bg-[#071536] p-3 rounded-xl border border-[#e7f1ff]/15">
+              <div class="font-mono font-bold text-[#ff9fbe]">Departments</div>
+              <div class="text-[#e7f1ff]/70 mt-1 font-mono text-[11px]">PK department_id, department_name, lead_email</div>
+            </div>
+            <div class="bg-[#071536] p-3 rounded-xl border border-[#e7f1ff]/15">
+              <div class="font-mono font-bold text-[#ff9fbe]">Employees</div>
+              <div class="text-[#e7f1ff]/70 mt-1 font-mono text-[11px]">PK employee_id, FK department_id, full_name, role_title</div>
+            </div>
+            <div class="bg-[#071536] p-3 rounded-xl border border-[#e7f1ff]/15">
+              <div class="font-mono font-bold text-[#ff9fbe]">Clients</div>
+              <div class="text-[#e7f1ff]/70 mt-1 font-mono text-[11px]">PK client_id, company_name, industry, contact_email</div>
+            </div>
+            <div class="bg-[#071536] p-3 rounded-xl border border-[#e7f1ff]/15">
+              <div class="font-mono font-bold text-[#ff9fbe]">Campaigns</div>
+              <div class="text-[#e7f1ff]/70 mt-1 font-mono text-[11px]">PK campaign_id, FK client_id, title, budget, status</div>
+            </div>
+            <div class="bg-[#071536] p-3 rounded-xl border border-[#e7f1ff]/15">
+              <div class="font-mono font-bold text-[#ff9fbe]">Deliverables</div>
+              <div class="text-[#e7f1ff]/70 mt-1 font-mono text-[11px]">PK deliverable_id, FK campaign_id, asset_type, due_date, status</div>
+            </div>
+            <div class="bg-[#071536] p-3 rounded-xl border border-[#e7f1ff]/15">
+              <div class="font-mono font-bold text-[#ff9fbe]">DeliverableAssignments</div>
+              <div class="text-[#e7f1ff]/70 mt-1 font-mono text-[11px]">PK assignment_id, FK deliverable_id, FK employee_id, hours_logged</div>
+            </div>
+            <div class="bg-[#071536] p-3 rounded-xl border border-[#e7f1ff]/15 sm:col-span-2">
+              <div class="font-mono font-bold text-[#ff9fbe]">Invoices</div>
+              <div class="text-[#e7f1ff]/70 mt-1 font-mono text-[11px]">PK invoice_id, FK campaign_id, amount_due, payment_status, issued_date</div>
+            </div>
           </div>
         </div>
       </div>
@@ -511,40 +580,43 @@ if (action == 1) { // Sword Attack (20 dmg)
       <!-- Interactive SQL Query Presets & Output Table -->
       <div class="p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="runSqlPreset('joins')" data-sql="joins" class="sql-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white shadow-sm transition">
-            1. Multi-Table JOIN (Campaigns &amp; Deliverables)
+          <button onclick="runSqlPreset('clients')" data-sql="clients" class="sql-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#04e2b9] text-[#030c23] shadow-sm transition">
+            All Clients &amp; Campaigns
           </button>
-          <button onclick="runSqlPreset('groupby')" data-sql="groupby" class="sql-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-            2. GROUP BY &amp; HAVING (Department Hours)
+          <button onclick="runSqlPreset('deliverables')" data-sql="deliverables" class="sql-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#030c23] text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#04e2b9]/50 transition">
+            Deliverables &amp; Status Join
           </button>
-          <button onclick="runSqlPreset('subquery')" data-sql="subquery" class="sql-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-            3. Subquery (Above-Average Budgets)
+          <button onclick="runSqlPreset('workload')" data-sql="workload" class="sql-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#030c23] text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#04e2b9]/50 transition">
+            Employee Workload &amp; Hours
           </button>
-          <button onclick="runSqlPreset('dml')" data-sql="dml" class="sql-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-            4. DML &amp; RBAC GRANT Script
+          <button onclick="runSqlPreset('invoices')" data-sql="invoices" class="sql-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#030c23] text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#04e2b9]/50 transition">
+            Invoices &amp; Payment Status
+          </button>
+          <button onclick="runSqlPreset('rbac')" data-sql="rbac" class="sql-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#030c23] text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#ff9fbe]/50 transition">
+            RBAC Security Matrix
           </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           <!-- SQL Query Box -->
-          <div class="lg:col-span-5 bg-slate-950 rounded-xl border border-slate-800 p-4">
-            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 pb-2 mb-2 border-b border-slate-800">
+          <div class="lg:col-span-5 terminal-box rounded-xl p-4">
+            <div class="flex items-center justify-between text-[11px] font-mono text-[#e7f1ff]/60 pb-2 mb-2 border-b border-[#e7f1ff]/10">
               <span>MariaDB [sme_cs105]&gt;</span>
-              <span class="text-brand-400">SQL QUERY</span>
+              <span class="text-[#ff9fbe] font-semibold">SQL QUERY</span>
             </div>
-            <pre id="sqlCodeDisplay" class="code-scroll font-mono text-xs text-emerald-300 whitespace-pre-wrap leading-relaxed"></pre>
+            <pre id="sqlCodeDisplay" class="code-scroll font-mono text-xs text-[#04e2b9] whitespace-pre-wrap leading-relaxed"></pre>
           </div>
 
           <!-- Query Result Table -->
-          <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 overflow-hidden">
-            <div class="bg-slate-50 px-4 py-2 border-b border-slate-200 flex items-center justify-between">
-              <span id="sqlResultLabel" class="text-xs font-semibold text-slate-700">Query Output</span>
-              <span id="sqlRowCount" class="text-[11px] font-mono text-slate-500">4 rows in set (0.002 sec)</span>
+          <div class="lg:col-span-7 bg-[#030c23]/85 rounded-xl border border-[#e7f1ff]/15 overflow-hidden">
+            <div class="bg-[#071536] px-4 py-2.5 border-b border-[#e7f1ff]/15 flex items-center justify-between">
+              <span id="sqlResultLabel" class="text-xs font-semibold text-[#e7f1ff]">Query Output</span>
+              <span id="sqlRowCount" class="text-[11px] font-mono text-[#04e2b9]">4 rows in set</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
-                <thead id="sqlTableHead" class="bg-slate-100/80 text-slate-700 font-mono text-[11px]"></thead>
-                <tbody id="sqlTableBody" class="divide-y divide-slate-100 font-mono text-xs text-slate-800"></tbody>
+                <thead id="sqlTableHead" class="bg-[#030c23] text-[#ff9fbe] font-mono text-[11px]"></thead>
+                <tbody id="sqlTableBody" class="divide-y divide-[#e7f1ff]/10 font-mono text-xs text-[#e7f1ff]/90"></tbody>
               </table>
             </div>
           </div>
@@ -553,33 +625,51 @@ if (action == 1) { // Sword Attack (20 dmg)
     </article>
 
     <!-- =================================================================== -->
-    <!-- PROJECT 5: CS001 COMPUTER LAB INVENTORY & WORKSTATION GUIDE         -->
+    <!-- PROJECT 5: CS001 COMPUTER LAB INVENTORY & BMI FLOWCHART SIMULATOR   -->
     <!-- =================================================================== -->
-    <article data-course="CS001" data-keywords="cs001 excel inventory lookup workstation hardware bmi flowchart infographic" class="project-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <article data-course="CS001" data-keywords="cs001 excel inventory lookup workstation hardware bmi flowchart infographic" class="project-card card-surface rounded-2xl shadow-lg overflow-hidden transition">
+      <div class="p-5 sm:p-6 border-b border-[#e7f1ff]/10 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
-          <div class="flex flex-wrap items-center gap-2 mb-1">
-            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">CS001 • Introduction to Computing</span>
-            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-slate-100 text-slate-700">Dulagan_BeaKate_LabInventory.xlsx</span>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#ff9fbe]/15 text-[#ff9fbe] border border-[#ff9fbe]/35">CS001 • Introduction to Computing</span>
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-[#04e2b9]/15 text-[#04e2b9] border border-[#04e2b9]/30">Dulagan_BeaKate_LabInventory.xlsx</span>
           </div>
-          <h3 class="text-lg sm:text-xl font-bold text-slate-900">Computer Lab Inventory Lookup &amp; Computing Artifacts</h3>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Interactive Equipment ID lookup (<code class="text-brand-600">XLOOKUP</code> simulation) tracking 159 lab units worth ₱910,480.00, plus CS001 architecture &amp; algorithm artifacts.
+          <h3 class="text-lg sm:text-xl font-bold text-[#e7f1ff]">Computer Lab Inventory Lookup &amp; BMI Flowchart Simulator</h3>
+          <p class="text-xs sm:text-sm text-[#e7f1ff]/70 mt-0.5">
+            Interactive <code class="text-[#04e2b9]">XLOOKUP</code> equipment tracker (159 units worth ₱910,480.00) and Activity 2 BMI decision-tree simulator.
           </p>
         </div>
         <div class="flex items-center gap-2 self-start">
-          <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-            4 Low-Stock Alerts
-          </span>
+          <button id="lowStockToggleBtn" onclick="toggleLowStockOnly()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#ff9fbe]/15 text-[#ff9fbe] border border-[#ff9fbe]/35 hover:bg-[#ff9fbe]/25 transition">
+            Filter Low Stock (4)
+          </button>
         </div>
       </div>
 
-      <div class="p-5 sm:p-6 space-y-5">
+      <!-- Direct Drive Links Bar for CS001 -->
+      <div class="px-5 sm:px-6 py-2.5 bg-[#030c23]/70 border-b border-[#e7f1ff]/10 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[11px]">
+        <span class="text-[#e7f1ff]/55 font-semibold uppercase tracking-wider">Drive Files:</span>
+        <a href="https://drive.google.com/file/d/1dLg7gMvTvLn64IVb_K54jWk4-gxIODrl/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#04e2b9] hover:underline font-mono">LabInventory.xlsx ↗</a>
+        <span class="text-[#e7f1ff]/30">•</span>
+        <a href="https://drive.google.com/file/d/1hbB6WErihzIQGKjOqSYw-JHFvcA4argv/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#ff9fbe] hover:underline">BMI Flowchart PDF ↗</a>
+        <span class="text-[#e7f1ff]/30">•</span>
+        <a href="https://drive.google.com/file/d/1jd7wdyn1_trNgev4QJzNPQPqXjeqLF6k/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#04e2b9]">Word Activity 1 ↗</a>
+        <span class="text-[#e7f1ff]/30">•</span>
+        <a href="https://drive.google.com/file/d/1aQrNsKQu117kaBJFVDmP6uBhOweScCQk/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#04e2b9]">Lab Orientation Deck ↗</a>
+        <span class="text-[#e7f1ff]/30">•</span>
+        <a href="https://drive.google.com/file/d/1AMgfw82XCphuirnSsuM9-YB_m1Q9Bhnw/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#04e2b9]">Internet vs. Web Infographic ↗</a>
+        <span class="text-[#e7f1ff]/30">•</span>
+        <a href="https://drive.google.com/file/d/14GofG9j214BtbrG_GkRArYDm6YqiiADv/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#04e2b9]">IT Career Infographic ↗</a>
+        <span class="text-[#e7f1ff]/30">•</span>
+        <a href="https://drive.google.com/file/d/1UXoDekG9xdO6eY9Ghjy3oIp21Amo_1ow/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="text-[#e7f1ff]/80 hover:text-[#04e2b9]">Week 2 Components ↗</a>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-6">
         <!-- Interactive Equipment ID Lookup Bar -->
-        <div class="bg-slate-50 rounded-xl border border-slate-200/80 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="bg-[#030c23]/80 rounded-xl border border-[#e7f1ff]/15 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-2.5">
-            <label for="eqSelector" class="text-xs font-bold text-slate-700 uppercase tracking-wider">XLOOKUP Equipment ID:</label>
-            <select id="eqSelector" onchange="lookupEquipment()" class="px-3 py-1.5 text-xs font-mono bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500">
+            <label for="eqSelector" class="text-xs font-bold text-[#04e2b9] uppercase tracking-wider">XLOOKUP Equipment ID:</label>
+            <select id="eqSelector" onchange="lookupEquipment()" class="px-3 py-1.5 text-xs font-mono bg-[#071536] text-[#e7f1ff] border border-[#e7f1ff]/20 rounded-lg focus:outline-none focus:border-[#04e2b9]">
               <option value="ALL">Show All 10 Items (Summary)</option>
               <option value="EQ001">EQ001 — Desktop Workstation</option>
               <option value="EQ002">EQ002 — 24" IPS Monitor</option>
@@ -593,15 +683,15 @@ if (action == 1) { // Sword Attack (20 dmg)
               <option value="EQ010">EQ010 — Surge Extension Cord (Low Stock)</option>
             </select>
           </div>
-          <div id="eqLookupResult" class="text-xs font-mono text-slate-700 bg-white px-3 py-2 rounded-lg border border-slate-200">
-            Total Inventory: <strong>159 units</strong> | Total Valuation: <strong>₱910,480.00</strong>
+          <div id="eqLookupResult" class="text-xs font-mono text-[#e7f1ff] bg-[#071536] px-3.5 py-2 rounded-lg border border-[#04e2b9]/30">
+            Total Inventory: <strong class="text-[#04e2b9]">159 units</strong> | Total Valuation: <strong class="text-[#ff9fbe]">₱910,480.00</strong>
           </div>
         </div>
 
         <!-- Inventory Table -->
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <div class="overflow-x-auto rounded-xl border border-[#e7f1ff]/15">
           <table class="w-full text-left text-xs">
-            <thead class="bg-slate-100 text-slate-700 font-semibold">
+            <thead class="bg-[#030c23] text-[#ff9fbe] font-semibold">
               <tr>
                 <th class="px-3.5 py-2.5">Equip ID</th>
                 <th class="px-3.5 py-2.5">Item Description</th>
@@ -612,31 +702,35 @@ if (action == 1) { // Sword Attack (20 dmg)
                 <th class="px-3.5 py-2.5">Stock Status</th>
               </tr>
             </thead>
-            <tbody id="labInventoryBody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="labInventoryBody" class="divide-y divide-[#e7f1ff]/10 bg-[#030c23]/40"></tbody>
           </table>
         </div>
 
-        <!-- CS001 Supporting Artifacts Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
-            <div class="text-[11px] font-semibold text-brand-600 uppercase">Hardware Manual</div>
-            <div class="text-xs font-bold text-slate-900 mt-0.5">Lab Workstation Guide</div>
-            <p class="text-[11px] text-slate-600 mt-1">CPU, RAM, GPU, SSD/NVMe, PSU architecture reference &amp; safety SOPs.</p>
+        <!-- Interactive Activity 2 BMI Flowchart Simulator -->
+        <div class="bg-[#030c23]/80 rounded-xl border border-[#e7f1ff]/15 p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#ff9fbe]">Activity 2 • BMI Flowchart Simulator</span>
+              <span class="text-[11px] font-mono text-[#04e2b9]">kg / m²</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs text-[#e7f1ff]/75 mb-1">Weight (kg)</label>
+                <input id="bmiWeight" type="number" step="0.1" min="1" value="56" oninput="computeBmiFlow()" class="w-full px-3 py-1.5 text-xs bg-[#071536] text-[#e7f1ff] border border-[#e7f1ff]/20 rounded-lg focus:outline-none focus:border-[#04e2b9]" />
+              </div>
+              <div>
+                <label class="block text-xs text-[#e7f1ff]/75 mb-1">Height (cm)</label>
+                <input id="bmiHeight" type="number" step="0.5" min="50" value="162" oninput="computeBmiFlow()" class="w-full px-3 py-1.5 text-xs bg-[#071536] text-[#e7f1ff] border border-[#e7f1ff]/20 rounded-lg focus:outline-none focus:border-[#04e2b9]" />
+              </div>
+            </div>
           </div>
-          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
-            <div class="text-[11px] font-semibold text-brand-600 uppercase">Algorithm Design</div>
-            <div class="text-xs font-bold text-slate-900 mt-0.5">BMI Flowchart &amp; Logic</div>
-            <p class="text-[11px] text-slate-600 mt-1">Input validation, <code class="font-mono">kg / m²</code> computation, and 4-tier WHO classification.</p>
-          </div>
-          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
-            <div class="text-[11px] font-semibold text-brand-600 uppercase">Infographic</div>
-            <div class="text-xs font-bold text-slate-900 mt-0.5">Internet vs. World Wide Web</div>
-            <p class="text-[11px] text-slate-600 mt-1">TCP/IP physical network infrastructure vs. HTTP/HTML application layer.</p>
-          </div>
-          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
-            <div class="text-[11px] font-semibold text-brand-600 uppercase">Industry Research</div>
-            <div class="text-xs font-bold text-slate-900 mt-0.5">Game Developer Career</div>
-            <p class="text-[11px] text-slate-600 mt-1">Gameplay programming, engine pipeline, and BSEMC gamification skills map.</p>
+
+          <div class="lg:col-span-7 terminal-box rounded-xl p-3.5">
+            <div class="flex items-center justify-between text-[11px] font-mono text-[#e7f1ff]/60 pb-1.5 mb-2 border-b border-[#e7f1ff]/10">
+              <span>FLOWCHART DECISION TRACE</span>
+              <span id="bmiCategoryBadge" class="text-[#04e2b9] font-bold">Normal Weight</span>
+            </div>
+            <pre id="bmiTraceOutput" class="font-mono text-xs text-[#e7f1ff] whitespace-pre-wrap leading-relaxed"></pre>
           </div>
         </div>
       </div>
@@ -645,42 +739,44 @@ if (action == 1) { // Sword Attack (20 dmg)
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-200 bg-white mt-12">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+  <footer class="border-t border-[#e7f1ff]/15 bg-[#030c23] mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#e7f1ff]/65">
       <div>
-        <strong>Bea Kate D. Dulagan (ParaVen)</strong> • BS Entertainment &amp; Multimedia Computing • CIIT College of Arts and Technology
+        <strong class="text-[#e7f1ff]">Bea Kate D. Dulagan (ParaVen)</strong> • BS Entertainment &amp; Multimedia Computing • CIIT College of Arts and Technology
       </div>
-      <div>
-        Single-file static portfolio • Ready for GitHub Pages
+      <div class="flex items-center gap-3">
+        <a href="https://drive.google.com/drive/u/0/folders/1txK3j1Ot1KpjOaAFFyWzXZ7quc2TC4yP" target="_blank" rel="noopener noreferrer" class="text-[#04e2b9] hover:underline font-medium">Google Drive Portfolio ↗</a>
+        <span>•</span>
+        <span>GitHub Pages Ready</span>
       </div>
     </div>
   </footer>
 
   <!-- GitHub Pages Quick-Host Modal -->
-  <div id="deployModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl space-y-4">
+  <div id="deployModal" class="hidden fixed inset-0 z-50 bg-[#030c23]/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#071536] rounded-2xl border border-[#04e2b9]/35 max-w-lg w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">Publish on GitHub Pages in 3 Steps</h3>
-        <button onclick="toggleDeployModal(false)" class="text-slate-400 hover:text-slate-700 text-lg font-bold leading-none">&times;</button>
+        <h3 class="text-base font-bold text-[#e7f1ff]">Publish on GitHub Pages in 3 Steps</h3>
+        <button onclick="toggleDeployModal(false)" class="text-[#e7f1ff]/60 hover:text-[#ff9fbe] text-xl font-bold leading-none">&times;</button>
       </div>
-      <ol class="text-xs text-slate-600 space-y-2 list-decimal list-inside leading-relaxed">
-        <li>Create a public GitHub repository (e.g., <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">bsemc-cs-portfolio</code>) and upload this <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">index.html</code> file to the root folder alongside your <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">CS001</code>, <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">CS102</code>, and <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">CS105</code> folders.</li>
+      <ol class="text-xs text-[#e7f1ff]/80 space-y-2 list-decimal list-inside leading-relaxed">
+        <li>Create a public GitHub repository (e.g., <code class="font-mono bg-[#030c23] text-[#04e2b9] px-1.5 py-0.5 rounded">bsemc-cs-portfolio</code>) and upload this <code class="font-mono bg-[#030c23] text-[#04e2b9] px-1.5 py-0.5 rounded">index.html</code> file to the root folder alongside your <code class="font-mono bg-[#030c23] text-[#ff9fbe] px-1.5 py-0.5 rounded">CS001</code>, <code class="font-mono bg-[#030c23] text-[#ff9fbe] px-1.5 py-0.5 rounded">CS102</code>, and <code class="font-mono bg-[#030c23] text-[#ff9fbe] px-1.5 py-0.5 rounded">CS105</code> folders.</li>
         <li>Open your repository <strong>Settings &rarr; Pages</strong>.</li>
-        <li>Under <strong>Build and deployment &rarr; Branch</strong>, select <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">main</code> and <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">/ (root)</code>, then click <strong>Save</strong>. Your interactive portfolio will go live at <code class="font-mono text-brand-600">https://&lt;username&gt;.github.io/bsemc-cs-portfolio/</code>.</li>
+        <li>Under <strong>Build and deployment &rarr; Branch</strong>, select <code class="font-mono bg-[#030c23] text-[#04e2b9] px-1.5 py-0.5 rounded">main</code> and <code class="font-mono bg-[#030c23] text-[#04e2b9] px-1.5 py-0.5 rounded">/ (root)</code>, then click <strong>Save</strong>. Your interactive portfolio will go live at <code class="font-mono text-[#ff9fbe]">https://&lt;username&gt;.github.io/bsemc-cs-portfolio/</code>.</li>
       </ol>
-      <div class="bg-slate-950 rounded-xl p-3 font-mono text-[11px] text-emerald-300 overflow-x-auto">
+      <div class="terminal-box rounded-xl p-3 font-mono text-[11px] text-[#04e2b9] overflow-x-auto">
         git add index.html README.md CS001-Intro-to-Computing CS102-Computer-Programming-1 CS105-Information-Management<br/>
         git commit -m "Publish interactive CS001, CS102, CS105 portfolio"<br/>
         git push -u origin main
       </div>
       <div class="flex justify-end">
-        <button onclick="toggleDeployModal(false)" class="px-4 py-2 rounded-lg bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 transition">Got it</button>
+        <button onclick="toggleDeployModal(false)" class="px-4 py-2 rounded-lg bg-[#04e2b9] text-[#030c23] text-xs font-bold hover:brightness-110 transition">Got it</button>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700">
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-[#071536] text-[#04e2b9] text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-[#04e2b9]/40">
     Copied to clipboard!
   </div>
 
@@ -695,8 +791,8 @@ if (action == 1) { // Sword Attack (20 dmg)
       document.querySelectorAll('.filter-btn').forEach(btn => {
         const isTarget = btn.getAttribute('data-filter') === course;
         btn.className = isTarget
-          ? 'filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white shadow-sm transition'
-          : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:border-brand-300 hover:text-brand-600 transition';
+          ? 'filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-[#04e2b9] text-[#030c23] shadow-sm transition'
+          : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#030c23]/80 text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#ff9fbe]/50 hover:text-[#ff9fbe] transition';
       });
       applySearch();
     }
@@ -729,9 +825,14 @@ if (action == 1) { // Sword Attack (20 dmg)
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
+      showToast('Copied to clipboard!');
+    }
+
+    function showToast(msg) {
       const toast = document.getElementById('toast');
+      toast.textContent = msg;
       toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 2000);
+      setTimeout(() => toast.classList.add('hidden'), 2200);
     }
 
     // =========================================================================
@@ -750,10 +851,35 @@ if (action == 1) { // Sword Attack (20 dmg)
     let btEntries = JSON.parse(JSON.stringify(DEFAULT_EXPENSES));
     let activeBtTab = 'itemized';
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
     function resetBudgetDemo() {
       btEntries = JSON.parse(JSON.stringify(DEFAULT_EXPENSES));
       document.getElementById('btValidationMsg').classList.add('hidden');
       renderBudgetTerminal();
+    }
+
+    function downloadBudgetCsv() {
+      let csv = 'Category,Period,Day,Amount,Note\n';
+      btEntries.forEach(e => {
+        const safeNote = '"' + String(e.note).replace(/"/g, '""') + '"';
+        csv += `${e.category},${e.period},${e.day},${e.amount.toFixed(2)},${safeNote}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'budget_data.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded budget_data.csv');
     }
 
     function setBudgetTab(tab) {
@@ -761,8 +887,8 @@ if (action == 1) { // Sword Attack (20 dmg)
       document.querySelectorAll('.btab-btn').forEach(btn => {
         const isTarget = btn.getAttribute('data-btab') === tab;
         btn.className = isTarget
-          ? 'btab-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition'
-          : 'btab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+          ? 'btab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#04e2b9] text-[#030c23] transition'
+          : 'btab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#030c23] text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#04e2b9]/50 transition';
       });
       renderBudgetTerminal();
     }
@@ -803,27 +929,27 @@ if (action == 1) { // Sword Attack (20 dmg)
 
       if (activeBtTab === 'itemized') {
         let out = '  ==============================================================\n';
-        out += '  ITEMIZED EXPENSE LOG\n';
+        out += '  <span class="text-[#ff9fbe] font-bold">ITEMIZED EXPENSE LOG</span>\n';
         out += '  ==============================================================\n';
         out += '  #   Category            Period    Day   Amount      Note\n';
         out += '  --------------------------------------------------------------\n';
         btEntries.forEach((e, idx) => {
           const num = String(idx + 1).padEnd(3, ' ');
-          const c = e.category.padEnd(19, ' ');
+          const c = escapeHtml(e.category).padEnd(19, ' ');
           const p = e.period.padEnd(9, ' ');
           const d = String(e.day).padEnd(5, ' ');
           const a = ('PHP ' + e.amount.toFixed(2)).padEnd(11, ' ');
-          out += `  ${num} ${c} ${p} ${d} ${a} ${e.note}\n`;
+          out += `  ${num} ${c} ${p} ${d} <span class="text-[#04e2b9]">${a}</span> ${escapeHtml(e.note)}\n`;
         });
         out += '  --------------------------------------------------------------\n';
-        out += '  CATEGORY SUBTOTALS:\n';
+        out += '  <span class="text-[#ff9fbe] font-semibold">CATEGORY SUBTOTALS:</span>\n';
         BT_CATEGORIES.forEach(cat => {
           const sub = btEntries.filter(e => e.category === cat).reduce((s, e) => s + e.amount, 0);
-          out += `    - ${cat.padEnd(20, ' ')} : PHP ${sub.toFixed(2)}\n`;
+          out += `    - ${cat.padEnd(20, ' ')} : <span class="text-[#04e2b9]">PHP ${sub.toFixed(2)}</span>\n`;
         });
         out += '  ==============================================================\n';
-        out += `  GRAND TOTAL: PHP ${grandTotal.toFixed(2)}`;
-        term.textContent = out;
+        out += `  <span class="text-[#04e2b9] font-bold">GRAND TOTAL: PHP ${grandTotal.toFixed(2)}</span>`;
+        term.innerHTML = out;
       } else if (activeBtTab === 'weekly') {
         const w = [0, 0, 0, 0];
         btEntries.forEach(e => {
@@ -833,47 +959,48 @@ if (action == 1) { // Sword Attack (20 dmg)
           else w[3] += e.amount;
         });
         let out = '  ==============================================\n';
-        out += '  WEEKLY EXPENSE BREAKDOWN (DAYS 1-31)\n';
+        out += '  <span class="text-[#ff9fbe] font-bold">WEEKLY EXPENSE BREAKDOWN (DAYS 1-31)</span>\n';
         out += '  ==============================================\n';
-        out += `  Week 1 (Days  1 -  7) : PHP ${w[0].toFixed(2)}\n`;
-        out += `  Week 2 (Days  8 - 14) : PHP ${w[1].toFixed(2)}\n`;
-        out += `  Week 3 (Days 15 - 21) : PHP ${w[2].toFixed(2)}\n`;
-        out += `  Week 4 (Days 22 - 31) : PHP ${w[3].toFixed(2)}\n`;
+        out += `  Week 1 (Days  1 -  7) : <span class="text-[#04e2b9]">PHP ${w[0].toFixed(2)}</span>\n`;
+        out += `  Week 2 (Days  8 - 14) : <span class="text-[#04e2b9]">PHP ${w[1].toFixed(2)}</span>\n`;
+        out += `  Week 3 (Days 15 - 21) : <span class="text-[#04e2b9]">PHP ${w[2].toFixed(2)}</span>\n`;
+        out += `  Week 4 (Days 22 - 31) : <span class="text-[#04e2b9]">PHP ${w[3].toFixed(2)}</span>\n`;
         out += '  ----------------------------------------------\n';
-        out += `  Combined Weekly Total : PHP ${(w[0] + w[1] + w[2] + w[3]).toFixed(2)}`;
-        term.textContent = out;
+        out += `  <span class="text-[#ff9fbe] font-bold">Combined Weekly Total : PHP ${(w[0] + w[1] + w[2] + w[3]).toFixed(2)}</span>`;
+        term.innerHTML = out;
       } else if (activeBtTab === 'monthly') {
         const weeklyTagged = btEntries.filter(e => e.period === 'WEEKLY').reduce((s, e) => s + e.amount, 0);
         const monthlyTagged = btEntries.filter(e => e.period === 'MONTHLY').reduce((s, e) => s + e.amount, 0);
         const avg = btEntries.length ? grandTotal / btEntries.length : 0;
         let out = '  ==============================================\n';
-        out += '  MONTHLY BUDGET OVERVIEW\n';
+        out += '  <span class="text-[#ff9fbe] font-bold">MONTHLY BUDGET OVERVIEW</span>\n';
         out += '  ==============================================\n';
         out += `  Total Recorded Entries : ${btEntries.length}\n`;
-        out += `  WEEKLY-Tagged Spend    : PHP ${weeklyTagged.toFixed(2)}\n`;
-        out += `  MONTHLY-Tagged Spend   : PHP ${monthlyTagged.toFixed(2)}\n`;
+        out += `  WEEKLY-Tagged Spend    : <span class="text-[#04e2b9]">PHP ${weeklyTagged.toFixed(2)}</span>\n`;
+        out += `  MONTHLY-Tagged Spend   : <span class="text-[#ff9fbe]">PHP ${monthlyTagged.toFixed(2)}</span>\n`;
         out += `  Average Per Expense    : PHP ${avg.toFixed(2)}\n`;
         out += '  ----------------------------------------------\n';
-        out += `  OVERALL MONTHLY TOTAL  : PHP ${grandTotal.toFixed(2)}`;
-        term.textContent = out;
+        out += `  <span class="text-[#04e2b9] font-bold">OVERALL MONTHLY TOTAL  : PHP ${grandTotal.toFixed(2)}</span>`;
+        term.innerHTML = out;
       } else if (activeBtTab === 'chart') {
         let out = '  ==============================================================\n';
-        out += '  CATEGORY BREAKDOWN CHART (1 # = ~5%)\n';
+        out += '  <span class="text-[#ff9fbe] font-bold">CATEGORY BREAKDOWN CHART (1 # = ~5%)</span>\n';
         out += '  ==============================================================\n';
         BT_CATEGORIES.forEach(cat => {
           const sum = btEntries.filter(e => e.category === cat).reduce((s, e) => s + e.amount, 0);
           const pct = grandTotal > 0 ? (sum / grandTotal) * 100 : 0;
-          const bars = '#'.repeat(Math.round(pct / 5)).padEnd(20, ' ');
-          out += `  ${cat.padEnd(18, ' ')} | ${bars} ${pct.toFixed(1).padStart(5, ' ')}% (PHP ${sum.toFixed(2)})\n`;
+          const hashes = '#'.repeat(Math.round(pct / 5));
+          const spaces = ' '.repeat(Math.max(0, 20 - hashes.length));
+          out += `  ${cat.padEnd(18, ' ')} | <span class="text-[#04e2b9] font-bold">${hashes}</span>${spaces} <span class="text-[#ff9fbe]">${pct.toFixed(1).padStart(5, ' ')}%</span> (PHP ${sum.toFixed(2)})\n`;
         });
         out += '  ==============================================================';
-        term.textContent = out;
+        term.innerHTML = out;
       } else if (activeBtTab === 'csv') {
-        let out = 'Category,Period,Day,Amount,Note\n';
+        let out = '<span class="text-[#ff9fbe] font-bold">Category,Period,Day,Amount,Note</span>\n';
         btEntries.forEach(e => {
-          out += `${e.category},${e.period},${e.day},${e.amount.toFixed(2)},${e.note}\n`;
+          out += `${escapeHtml(e.category)},${e.period},${e.day},<span class="text-[#04e2b9]">${e.amount.toFixed(2)}</span>,${escapeHtml(e.note)}\n`;
         });
-        term.textContent = out;
+        term.innerHTML = out;
       }
     }
 
@@ -885,8 +1012,8 @@ if (action == 1) { // Sword Attack (20 dmg)
       const input = document.getElementById('rpgCustomRoll');
       input.disabled = isRand;
       input.className = isRand
-        ? 'w-20 px-2.5 py-1 text-xs bg-slate-100 text-slate-400 border border-slate-200 rounded-lg font-mono'
-        : 'w-20 px-2.5 py-1 text-xs bg-white text-slate-900 border border-brand-400 rounded-lg font-mono';
+        ? 'w-20 px-2.5 py-1 text-xs bg-[#030c23] text-[#e7f1ff]/40 border border-[#e7f1ff]/15 rounded-lg font-mono'
+        : 'w-20 px-2.5 py-1 text-xs bg-[#071536] text-[#04e2b9] border border-[#04e2b9] rounded-lg font-mono';
     }
 
     function runRpgBattle() {
@@ -906,32 +1033,32 @@ if (action == 1) { // Sword Attack (20 dmg)
         : Math.min(100, Math.max(1, parseInt(document.getElementById('rpgCustomRoll').value, 10) || 50));
 
       let hp = m.hp;
-      let out = `=== RPG BATTLE ENCOUNTER ===\n`;
-      out += `A wild ${m.name} [${m.type} Type | HP: ${hp}] appears!\n`;
+      let out = `<span class="text-[#ff9fbe] font-bold">=== RPG BATTLE ENCOUNTER ===</span>\n`;
+      out += `A wild <span class="text-[#04e2b9] font-semibold">${m.name}</span> [${m.type} Type | HP: ${hp}] appears!\n`;
       out += `Player Action: ${action === 1 ? '1 (Sword Attack)' : action === 2 ? '2 (Cast Fireball)' : '3 (Run Away)'}\n`;
 
       if (action === 3) {
-        out += `You safely fled from the ${m.name}! Battle ended.`;
+        out += `<span class="text-[#ff9fbe]">You safely fled from the ${m.name}! Battle ended.</span>`;
       } else if (action === 1) {
         const evadeChance = m.type === 'Flying' ? 70 : 20;
         out += `[Evade Roll: ${roll} vs ${evadeChance}% Evasion]\n`;
         if (roll <= evadeChance) {
-          out += `MISS! The ${m.name} swiftly evades your sword!\nRemaining ${m.name} HP: ${hp}`;
+          out += `<span class="text-[#ff9fbe] font-bold">MISS!</span> The ${m.name} swiftly evades your sword!\nRemaining ${m.name} HP: ${hp}`;
         } else {
           hp -= 20;
-          out += `SLASH! You deal 20 damage to the ${m.name}!\nRemaining ${m.name} HP: ${hp}`;
+          out += `<span class="text-[#04e2b9] font-bold">SLASH!</span> You deal 20 damage to the ${m.name}!\nRemaining ${m.name} HP: <span class="text-[#04e2b9]">${hp}</span>`;
         }
       } else if (action === 2) {
         const evadeChance = m.type === 'Land' ? 70 : 20;
         out += `[Evade Roll: ${roll} vs ${evadeChance}% Evasion]\n`;
         if (roll <= evadeChance) {
-          out += `DODGED! The ${m.name} leaps away from your fireball!\nRemaining ${m.name} HP: ${hp}`;
+          out += `<span class="text-[#ff9fbe] font-bold">DODGED!</span> The ${m.name} leaps away from your fireball!\nRemaining ${m.name} HP: ${hp}`;
         } else {
           hp -= 30;
-          out += `BOOM! Fireball scorches the ${m.name} for 30 damage!\nRemaining ${m.name} HP: ${hp}`;
+          out += `<span class="text-[#04e2b9] font-bold">BOOM!</span> Fireball scorches the ${m.name} for 30 damage!\nRemaining ${m.name} HP: <span class="text-[#04e2b9]">${hp}</span>`;
         }
       }
-      document.getElementById('rpgTerminal').textContent = out;
+      document.getElementById('rpgTerminal').innerHTML = out;
     }
 
     // =========================================================================
@@ -942,102 +1069,122 @@ if (action == 1) { // Sword Attack (20 dmg)
     function playRps(playerChoice) {
       const names = { 1: 'Rock', 2: 'Paper', 3: 'Scissors' };
       const compChoice = Math.floor(Math.random() * 3) + 1;
-      let result = '';
+      let resultHtml = '';
 
       if (playerChoice === compChoice) {
-        result = "Result: It's a DRAW!";
+        resultHtml = `<span class="text-[#e7f1ff] font-bold">Result: It's a DRAW!</span>`;
         rpsStats.d++;
       } else if (
         (playerChoice === 1 && compChoice === 3) ||
         (playerChoice === 2 && compChoice === 1) ||
         (playerChoice === 3 && compChoice === 2)
       ) {
-        result = 'Result: YOU WIN!';
+        resultHtml = `<span class="text-[#04e2b9] font-bold">Result: YOU WIN!</span>`;
         rpsStats.w++;
       } else {
-        result = 'Result: COMPUTER WINS!';
+        resultHtml = `<span class="text-[#ff9fbe] font-bold">Result: COMPUTER WINS!</span>`;
         rpsStats.l++;
       }
 
       document.getElementById('rpsScore').textContent = `W: ${rpsStats.w} | L: ${rpsStats.l} | D: ${rpsStats.d}`;
-      document.getElementById('rpsTerminal').textContent =
-        `=== ROCK, PAPER, SCISSORS ===\n` +
-        `Player chose   : [${playerChoice}] ${names[playerChoice]}\n` +
-        `Computer chose : [${compChoice}] ${names[compChoice]}\n` +
+      document.getElementById('rpsTerminal').innerHTML =
+        `<span class="text-[#ff9fbe] font-bold">=== ROCK, PAPER, SCISSORS ===</span>\n` +
+        `Player chose   : [${playerChoice}] <span class="text-[#04e2b9]">${names[playerChoice]}</span>\n` +
+        `Computer chose : [${compChoice}] <span class="text-[#ff9fbe]">${names[compChoice]}</span>\n` +
         `-----------------------------\n` +
-        `${result}`;
+        `${resultHtml}`;
     }
 
     // =========================================================================
     // 5. CS105 PULSE & FRAME DIGITAL SQL QUERY RUNNER
     // =========================================================================
     const SQL_PRESETS = {
-      joins: {
-        label: 'Multi-Table INNER JOIN: Active Deliverables by Client & Campaign',
+      clients: {
+        label: 'All Clients & Campaigns (INNER JOIN)',
+        sql: `SELECT c.company_name AS Client,
+       c.industry AS Industry,
+       ca.title AS Campaign,
+       ca.budget AS Budget_PHP,
+       ca.status AS Status
+FROM Clients c
+INNER JOIN Campaigns ca ON c.client_id = ca.client_id
+ORDER BY ca.budget DESC;`,
+        headers: ['Client', 'Industry', 'Campaign', 'Budget_PHP', 'Status'],
+        rows: [
+          ['Veloce Urban Bikes', 'Mobility', 'Metro Commuter Push', '240,000.00', 'Active'],
+          ['KapeHiraya Roasters', 'Food & Bev', 'Q3 Cold Brew Launch', '185,000.00', 'Active'],
+          ['Solstice Skincare PH', 'Beauty', 'Sunscreen Awareness', '130,000.00', 'In Progress'],
+          ['Lumina Home Studio', 'Interior', 'Minimalist Living Series', '95,000.00', 'Completed']
+        ]
+      },
+      deliverables: {
+        label: 'Deliverables & Status Join (3-Table INNER JOIN)',
         sql: `SELECT c.company_name AS Client,
        ca.title AS Campaign,
        d.asset_type AS Deliverable,
+       d.due_date AS Due_Date,
        d.status AS Status
 FROM Deliverables d
 INNER JOIN Campaigns ca ON d.campaign_id = ca.campaign_id
 INNER JOIN Clients c ON ca.client_id = c.client_id
-ORDER BY ca.campaign_id ASC;`,
-        headers: ['Client', 'Campaign', 'Deliverable', 'Status'],
+ORDER BY d.due_date ASC;`,
+        headers: ['Client', 'Campaign', 'Deliverable', 'Due_Date', 'Status'],
         rows: [
-          ['KapeHiraya Roasters', 'Q3 Cold Brew Launch', '30s TikTok Reel', 'In Review'],
-          ['KapeHiraya Roasters', 'Q3 Cold Brew Launch', 'Brand Key Visuals', 'Approved'],
-          ['Solstice Skincare PH', 'Sunscreen Awareness', 'Carousel Ad Set', 'In Progress'],
-          ['Veloce Urban Bikes', 'Metro Commuter Push', 'Landing Page UI', 'Approved']
+          ['KapeHiraya Roasters', 'Q3 Cold Brew Launch', 'Brand Key Visuals', '2026-10-15', 'Approved'],
+          ['KapeHiraya Roasters', 'Q3 Cold Brew Launch', '30s TikTok Reel', '2026-10-22', 'In Review'],
+          ['Solstice Skincare PH', 'Sunscreen Awareness', 'Carousel Ad Set', '2026-11-02', 'In Progress'],
+          ['Veloce Urban Bikes', 'Metro Commuter Push', 'Landing Page UI', '2026-11-10', 'Approved']
         ]
       },
-      groupby: {
-        label: 'Group Functions & HAVING: Logged Creative Hours per Department',
-        sql: `SELECT dept.department_name AS Department,
-       COUNT(da.assignment_id) AS Tasks,
+      workload: {
+        label: 'Employee Workload & Hours (GROUP BY & HAVING)',
+        sql: `SELECT e.full_name AS Employee,
+       dept.department_name AS Department,
+       COUNT(da.assignment_id) AS Assigned_Assets,
        SUM(da.hours_logged) AS Total_Hours
-FROM Departments dept
-JOIN Employees emp ON dept.department_id = emp.department_id
-JOIN DeliverableAssignments da ON emp.employee_id = da.employee_id
-GROUP BY dept.department_name
-HAVING SUM(da.hours_logged) >= 15;`,
-        headers: ['Department', 'Tasks', 'Total_Hours'],
+FROM Employees e
+JOIN Departments dept ON e.department_id = dept.department_id
+JOIN DeliverableAssignments da ON e.employee_id = da.employee_id
+GROUP BY e.employee_id, e.full_name, dept.department_name
+HAVING SUM(da.hours_logged) >= 12;`,
+        headers: ['Employee', 'Department', 'Assigned_Assets', 'Total_Hours'],
         rows: [
-          ['Creative & Multimedia', '6', '48.50'],
-          ['Content & Copywriting', '4', '26.00'],
-          ['Paid Media & Analytics', '3', '19.00']
+          ['Bea Kate Dulagan', 'Creative & Multimedia', '4', '32.50'],
+          ['Marco Reyes', 'Content & Copywriting', '3', '21.00'],
+          ['Althea Santos', 'Paid Media & Analytics', '2', '16.00']
         ]
       },
-      subquery: {
-        label: 'Single-Row Subquery: Campaigns Exceeding Average Agency Budget',
-        sql: `SELECT title AS Campaign_Title,
-       budget AS Budget_PHP,
-       status
-FROM Campaigns
-WHERE budget > (
-    SELECT AVG(budget) FROM Campaigns
-);`,
-        headers: ['Campaign_Title', 'Budget_PHP', 'status'],
+      invoices: {
+        label: 'Invoices & Payment Status (Campaign Billing)',
+        sql: `SELECT i.invoice_id AS Invoice_ID,
+       c.company_name AS Client,
+       ca.title AS Campaign,
+       i.amount_due AS Amount_Due,
+       i.payment_status AS Payment_Status
+FROM Invoices i
+JOIN Campaigns ca ON i.campaign_id = ca.campaign_id
+JOIN Clients c ON ca.client_id = c.client_id;`,
+        headers: ['Invoice_ID', 'Client', 'Campaign', 'Amount_Due', 'Payment_Status'],
         rows: [
-          ['Q3 Cold Brew Launch', '185000.00', 'Active'],
-          ['Metro Commuter Push', '240000.00', 'Active']
+          ['INV-2026-01', 'Lumina Home Studio', 'Minimalist Living Series', '95,000.00', 'Paid'],
+          ['INV-2026-02', 'KapeHiraya Roasters', 'Q3 Cold Brew Launch', '92,500.00', 'Paid (50% Deposit)'],
+          ['INV-2026-03', 'Veloce Urban Bikes', 'Metro Commuter Push', '120,000.00', 'Pending'],
+          ['INV-2026-04', 'Solstice Skincare PH', 'Sunscreen Awareness', '65,000.00', 'Pending']
         ]
       },
-      dml: {
-        label: 'DML Update & RBAC Privilege Assignment (phpMyAdmin / MariaDB)',
-        sql: `-- 1. Update deliverable status upon client approval
-UPDATE Deliverables
-SET status = 'Approved'
-WHERE deliverable_id = 104;
+      rbac: {
+        label: 'RBAC Security Matrix (Least-Privilege Roles)',
+        sql: `CREATE ROLE 'account_manager', 'creative_specialist', 'finance_officer';
 
--- 2. Apply Least-Privilege RBAC Policy
-CREATE ROLE 'creative_specialist';
-GRANT SELECT ON sme_cs105.Campaigns TO 'creative_specialist';
-GRANT SELECT, UPDATE (status) ON sme_cs105.Deliverables TO 'creative_specialist';`,
-        headers: ['Statement', 'Affected_Object', 'Execution_Status'],
+GRANT SELECT, INSERT, UPDATE ON sme_cs105.Clients TO 'account_manager';
+GRANT SELECT, UPDATE (status) ON sme_cs105.Deliverables TO 'creative_specialist';
+GRANT SELECT, INSERT, UPDATE ON sme_cs105.Invoices TO 'finance_officer';`,
+        headers: ['Database_Role', 'Clients_Campaigns', 'Deliverables', 'Invoices'],
         rows: [
-          ['UPDATE Deliverables', 'deliverable_id = 104', 'Query OK, 1 row affected'],
-          ['CREATE ROLE', "'creative_specialist'", 'Query OK, 0 rows affected'],
-          ['GRANT SELECT, UPDATE', 'sme_cs105.Deliverables', 'Query OK, 0 rows affected']
+          ['System Admin', 'ALL PRIVILEGES', 'ALL PRIVILEGES', 'ALL PRIVILEGES'],
+          ['Account Manager', 'SELECT, INSERT, UPDATE', 'SELECT, INSERT, UPDATE', 'SELECT Only'],
+          ['Creative Specialist', 'SELECT Only', 'SELECT, UPDATE (status)', 'DENIED'],
+          ['Finance Officer', 'SELECT Only', 'DENIED', 'SELECT, INSERT, UPDATE']
         ]
       }
     };
@@ -1046,25 +1193,25 @@ GRANT SELECT, UPDATE (status) ON sme_cs105.Deliverables TO 'creative_specialist'
       document.querySelectorAll('.sql-btn').forEach(btn => {
         const isTarget = btn.getAttribute('data-sql') === key;
         btn.className = isTarget
-          ? 'sql-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white shadow-sm transition'
-          : 'sql-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+          ? 'sql-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#04e2b9] text-[#030c23] shadow-sm transition'
+          : 'sql-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#030c23] text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#04e2b9]/50 transition';
       });
 
       const preset = SQL_PRESETS[key];
       document.getElementById('sqlCodeDisplay').textContent = preset.sql;
       document.getElementById('sqlResultLabel').textContent = preset.label;
-      document.getElementById('sqlRowCount').textContent = `${preset.rows.length} rows in set (0.002 sec)`;
+      document.getElementById('sqlRowCount').textContent = `${preset.rows.length} rows in set`;
 
       document.getElementById('sqlTableHead').innerHTML =
-        '<tr>' + preset.headers.map(h => `<th class="px-3.5 py-2 border-b border-slate-200">${h}</th>`).join('') + '</tr>';
+        '<tr>' + preset.headers.map(h => `<th class="px-3.5 py-2.5 border-b border-[#e7f1ff]/15">${h}</th>`).join('') + '</tr>';
 
       document.getElementById('sqlTableBody').innerHTML = preset.rows
-        .map(row => '<tr class="hover:bg-slate-50">' + row.map(cell => `<td class="px-3.5 py-2">${cell}</td>`).join('') + '</tr>')
+        .map(row => '<tr class="hover:bg-[#071536]/80">' + row.map(cell => `<td class="px-3.5 py-2.5">${cell}</td>`).join('') + '</tr>')
         .join('');
     }
 
     // =========================================================================
-    // 6. CS001 LAB INVENTORY XLOOKUP SIMULATOR
+    // 6. CS001 LAB INVENTORY XLOOKUP & BMI FLOWCHART SIMULATOR
     // =========================================================================
     const LAB_INVENTORY = [
       { id: 'EQ001', name: 'Desktop Workstation (i7 / 16GB / RTX)', cat: 'Computing', qty: 25, cost: 24500.00 },
@@ -1079,8 +1226,21 @@ GRANT SELECT, UPDATE (status) ON sme_cs105.Deliverables TO 'creative_specialist'
       { id: 'EQ010', name: '6-Gang Surge Extension Cord', cat: 'Power', qty: 13, cost: 540.00 }
     ];
 
+    let showLowStockOnly = false;
+
     function formatPHP(val) {
       return '₱' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function toggleLowStockOnly() {
+      showLowStockOnly = !showLowStockOnly;
+      const btn = document.getElementById('lowStockToggleBtn');
+      btn.className = showLowStockOnly
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ff9fbe] text-[#030c23] shadow-sm transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#ff9fbe]/15 text-[#ff9fbe] border border-[#ff9fbe]/35 hover:bg-[#ff9fbe]/25 transition';
+      btn.textContent = showLowStockOnly ? 'Showing Low Stock (4) ×' : 'Filter Low Stock (4)';
+      if (showLowStockOnly) document.getElementById('eqSelector').value = 'ALL';
+      lookupEquipment();
     }
 
     function lookupEquipment() {
@@ -1088,35 +1248,78 @@ GRANT SELECT, UPDATE (status) ON sme_cs105.Deliverables TO 'creative_specialist'
       const tbody = document.getElementById('labInventoryBody');
       const resultBanner = document.getElementById('eqLookupResult');
 
-      const filtered = selected === 'ALL'
-        ? LAB_INVENTORY
-        : LAB_INVENTORY.filter(item => item.id === selected);
-
-      if (selected === 'ALL') {
-        resultBanner.innerHTML = `Total Inventory: <strong>159 units</strong> | Total Valuation: <strong>₱910,480.00</strong>`;
-      } else {
+      let filtered = LAB_INVENTORY;
+      if (selected !== 'ALL') {
+        filtered = LAB_INVENTORY.filter(item => item.id === selected);
         const item = filtered[0];
         const sub = item.qty * item.cost;
-        resultBanner.innerHTML = `XLOOKUP("${item.id}") &rarr; <strong>${item.name}</strong> | Qty: <strong>${item.qty}</strong> | Value: <strong>${formatPHP(sub)}</strong>`;
+        resultBanner.innerHTML = `XLOOKUP("${item.id}") &rarr; <strong class="text-[#04e2b9]">${item.name}</strong> | Qty: <strong>${item.qty}</strong> | Value: <strong class="text-[#ff9fbe]">${formatPHP(sub)}</strong>`;
+      } else if (showLowStockOnly) {
+        filtered = LAB_INVENTORY.filter(item => item.qty < 20 && item.cat !== 'Networking');
+        resultBanner.innerHTML = `Low-Stock Filter Active: <strong class="text-[#ff9fbe]">4 items</strong> flagged below reorder threshold`;
+      } else {
+        resultBanner.innerHTML = `Total Inventory: <strong class="text-[#04e2b9]">159 units</strong> | Total Valuation: <strong class="text-[#ff9fbe]">₱910,480.00</strong>`;
       }
 
       tbody.innerHTML = filtered.map(item => {
         const subtotal = item.qty * item.cost;
         const isLow = item.qty < 20 && item.cat !== 'Networking';
         const badge = isLow
-          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Low Stock</span>'
-          : '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">In Stock</span>';
+          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#ff9fbe]/15 text-[#ff9fbe] border border-[#ff9fbe]/35">Low Stock</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#04e2b9]/15 text-[#04e2b9] border border-[#04e2b9]/35">In Stock</span>';
 
-        return `<tr class="hover:bg-slate-50">
-          <td class="px-3.5 py-2.5 font-mono font-semibold text-brand-600">${item.id}</td>
-          <td class="px-3.5 py-2.5 font-medium text-slate-900">${item.name}</td>
-          <td class="px-3.5 py-2.5 text-slate-500">${item.cat}</td>
-          <td class="px-3.5 py-2.5 text-right font-mono">${item.qty}</td>
-          <td class="px-3.5 py-2.5 text-right font-mono text-slate-600">${formatPHP(item.cost)}</td>
-          <td class="px-3.5 py-2.5 text-right font-mono font-semibold text-slate-900">${formatPHP(subtotal)}</td>
+        return `<tr class="hover:bg-[#071536]/80">
+          <td class="px-3.5 py-2.5 font-mono font-bold text-[#04e2b9]">${item.id}</td>
+          <td class="px-3.5 py-2.5 font-medium text-[#e7f1ff]">${item.name}</td>
+          <td class="px-3.5 py-2.5 text-[#e7f1ff]/65">${item.cat}</td>
+          <td class="px-3.5 py-2.5 text-right font-mono text-[#e7f1ff]">${item.qty}</td>
+          <td class="px-3.5 py-2.5 text-right font-mono text-[#e7f1ff]/75">${formatPHP(item.cost)}</td>
+          <td class="px-3.5 py-2.5 text-right font-mono font-semibold text-[#e7f1ff]">${formatPHP(subtotal)}</td>
           <td class="px-3.5 py-2.5">${badge}</td>
         </tr>`;
       }).join('');
+    }
+
+    function computeBmiFlow() {
+      const w = parseFloat(document.getElementById('bmiWeight').value);
+      const hCm = parseFloat(document.getElementById('bmiHeight').value);
+      const badge = document.getElementById('bmiCategoryBadge');
+      const out = document.getElementById('bmiTraceOutput');
+
+      if (isNaN(w) || isNaN(hCm) || w <= 0 || hCm <= 0) {
+        badge.textContent = 'Invalid Input';
+        badge.className = 'text-[#ff9fbe] font-bold';
+        out.innerHTML = `<span class="text-[#ff9fbe]">[DECISION: weight > 0 AND height > 0] -> FALSE</span>\nOutput: Please enter valid positive height and weight.`;
+        return;
+      }
+
+      const hMeters = hCm / 100.0;
+      const bmi = w / (hMeters * hMeters);
+      let category = '';
+      let branch = '';
+
+      if (bmi < 18.5) {
+        category = 'Underweight';
+        branch = 'bmi < 18.5 -> TRUE';
+      } else if (bmi < 25.0) {
+        category = 'Normal Weight';
+        branch = 'bmi < 18.5 (FALSE) -> bmi < 25.0 (TRUE)';
+      } else if (bmi < 30.0) {
+        category = 'Overweight';
+        branch = 'bmi < 25.0 (FALSE) -> bmi < 30.0 (TRUE)';
+      } else {
+        category = 'Obese';
+        branch = 'bmi < 30.0 (FALSE) -> ELSE Branch';
+      }
+
+      badge.textContent = category;
+      badge.className = category === 'Normal Weight' ? 'text-[#04e2b9] font-bold' : 'text-[#ff9fbe] font-bold';
+
+      out.innerHTML =
+        `[INPUT]   weight = ${w.toFixed(1)} kg, height = ${hMeters.toFixed(2)} m\n` +
+        `[PROCESS] BMI = ${w.toFixed(1)} / (${hMeters.toFixed(2)}²) = <span class="text-[#04e2b9] font-bold">${bmi.toFixed(2)}</span>\n` +
+        `[BRANCH]  ${branch}\n` +
+        `[OUTPUT]  Classification: <span class="text-[#ff9fbe] font-bold">${category}</span>`;
     }
 
     // Initialize all interactive views on load
@@ -1124,8 +1327,9 @@ GRANT SELECT, UPDATE (status) ON sme_cs105.Deliverables TO 'creative_specialist'
       renderBudgetTerminal();
       runRpgBattle();
       playRps(1);
-      runSqlPreset('joins');
+      runSqlPreset('clients');
       lookupEquipment();
+      computeBmiFlow();
     });
   </script>
 </body>
