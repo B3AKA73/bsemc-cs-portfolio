@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParaVen // Bea Kate D. Dulagan — CS001, CS102 &amp; CS105 Interactive Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#030c23',
+              900: '#071636',
+              800: '#0b204a',
+              700: '#102b61',
+            },
+            mint: '#04e2b9',
+            rosepink: '#ff9fbe',
+            ice: {
+              100: '#e7f1ff',
+              300: '#a6bddb',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-primary: #030c23;
+      --surface-1: #071636;
+      --surface-2: #0b204a;
+      --border-subtle: rgba(231, 241, 255, 0.14);
+      --text-primary: #e7f1ff;
+      --text-muted: #a6bddb;
+      --accent-mint: #04e2b9;
+      --accent-rose: #ff9fbe;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .surface-card {
+      background-color: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .surface-elevated {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .border-ice {
+      border-color: var(--border-subtle);
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #030c23; }
+    ::-webkit-scrollbar-thumb { background: rgba(4, 226, 185, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(4, 226, 185, 0.7); }
+
+    .terminal-scanline {
+      background: linear-gradient(rgba(3, 12, 35, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+      background-size: 100% 4px;
+    }
+
+    .code-pre {
+      tab-size: 4;
+      -moz-tab-size: 4;
+    }
+
+    input[type="range"] {
+      accent-color: #04e2b9;
+    }
+  </style>
+</head>
+<body class="bg-[#030c23] text-[#e7f1ff] font-sans antialiased selection:bg-[#04e2b9] selection:text-[#030c23]">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0b204a] text-[#e7f1ff] text-sm font-medium shadow-2xl border border-[#04e2b9]/60">
+    <span class="w-2.5 h-2.5 rounded-full bg-[#04e2b9] animate-pulse"></span>
+    <span id="toast-msg">Copied to clipboard!</span>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#030c23]/90 border-b border-[rgba(231,241,255,0.14)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#04e2b9] to-[#ff9fbe] text-[#030c23] font-mono font-extrabold flex items-center justify-center shadow-lg shadow-[#04e2b9]/20 group-hover:scale-105 transition-transform">
+          PV
+        </div>
+        <div>
+          <span class="font-extrabold tracking-tight text-sm sm:text-base block leading-none text-[#e7f1ff]">
+            ParaVen <span class="text-[#04e2b9]">//</span> Bea Kate D. Dulagan
+          </span>
+          <span class="text-[11px] text-[#a6bddb] font-medium">BSEMC — Gamification &amp; Design • CIIT</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-semibold">
+        <a href="#cs001" class="px-3 py-1.5 rounded-lg text-[#a6bddb] hover:text-[#e7f1ff] hover:bg-[#0b204a] transition">CS001 Computing</a>
+        <a href="#cs102" class="px-3 py-1.5 rounded-lg text-[#a6bddb] hover:text-[#e7f1ff] hover:bg-[#0b204a] transition">CS102 C++ &amp; Java</a>
+        <a href="#cs105" class="px-3 py-1.5 rounded-lg text-[#a6bddb] hover:text-[#e7f1ff] hover:bg-[#0b204a] transition">CS105 Databases</a>
+        <a href="#repo-guide" class="px-3 py-1.5 rounded-lg text-[#a6bddb] hover:text-[#e7f1ff] hover:bg-[#0b204a] transition">GitHub Pages</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://drive.google.com/drive/u/0/folders/1txK3j1Ot1KpjOaAFFyWzXZ7quc2TC4yP" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#071636] hover:bg-[#0b204a] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] text-xs font-semibold transition">
+          <span class="w-2 h-2 rounded-full bg-[#ff9fbe]"></span>
+          Drive Folder
+        </a>
+        <a href="#cs102" class="px-3.5 py-2 rounded-xl bg-[#04e2b9] hover:bg-[#04e2b9]/90 text-[#030c23] text-xs font-extrabold shadow-md shadow-[#04e2b9]/20 transition">
+          Run Live Outputs
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden border-b border-[rgba(231,241,255,0.14)] bg-gradient-to-b from-[#071636] via-[#030c23] to-[#030c23]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0b204a] border border-[#04e2b9]/40 text-[#04e2b9] text-xs font-mono font-semibold">
+              <span class="w-2 h-2 rounded-full bg-[#04e2b9]"></span>
+              CIIT College of Arts and Technology • AY 2026–2027
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ff9fbe]/15 border border-[#ff9fbe]/40 text-[#ff9fbe] text-xs font-mono font-semibold">
+              BSEMC • Gamification &amp; Design
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-[#e7f1ff]">
+            ParaVen <span class="text-[#ff9fbe]">//</span> Bea Kate D. Dulagan
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#04e2b9] to-[#ff9fbe] text-xl sm:text-3xl mt-2">
+              Interactive CS Coursework &amp; Live Output Portfolio
+            </span>
+          </h1>
+
+          <p class="text-[#a6bddb] text-sm sm:text-base max-w-2xl leading-relaxed">
+            Execute live console simulations, SQL queries, RBAC permission matrices, and spreadsheet automation directly in your browser—and inspect the verified <strong class="text-[#e7f1ff]">C++</strong>, <strong class="text-[#e7f1ff]">Java</strong>, <strong class="text-[#e7f1ff]">SQL</strong>, and <strong class="text-[#e7f1ff]">Excel</strong> source files from <strong class="text-[#04e2b9]">CS001</strong>, <strong class="text-[#04e2b9]">CS102</strong>, and <strong class="text-[#04e2b9]">CS105</strong>.
+          </p>
+
+          <!-- Course Filter Tabs -->
+          <div class="pt-2">
+            <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#a6bddb] mb-2.5">Filter Coursework Modules</div>
+            <div class="flex flex-wrap gap-2" id="course-filter-bar">
+              <button data-filter="all" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#04e2b9] text-[#030c23] shadow-sm transition">
+                All Courses (3)
+              </button>
+              <button data-filter="cs001" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#071636] text-[#e7f1ff] border border-[rgba(231,241,255,0.14)] hover:border-[#04e2b9] transition">
+                CS001 • Intro to Computing
+              </button>
+              <button data-filter="cs102" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#071636] text-[#e7f1ff] border border-[rgba(231,241,255,0.14)] hover:border-[#04e2b9] transition">
+                CS102 • Computer Programming 1
+              </button>
+              <button data-filter="cs105" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#071636] text-[#e7f1ff] border border-[rgba(231,241,255,0.14)] hover:border-[#04e2b9] transition">
+                CS105 • Information Management
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats & Drive Links Card -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl surface-card p-6 shadow-xl space-y-5">
+            <div class="flex items-center justify-between border-b border-[rgba(231,241,255,0.14)] pb-4">
+              <div>
+                <div class="text-xs font-mono text-[#ff9fbe] font-semibold">@ParaVen • Portfolio Hub</div>
+                <div class="font-bold text-base text-[#e7f1ff]">Interactive Output Sandbox</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-[#04e2b9]/15 border border-[#04e2b9]/40 text-[#04e2b9] text-xs font-mono font-semibold">
+                ● Live Ready
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+                <div class="text-2xl font-extrabold font-mono text-[#04e2b9]">3</div>
+                <div class="text-xs text-[#a6bddb] mt-0.5">Core CS Subjects</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+                <div class="text-2xl font-extrabold font-mono text-[#ff9fbe]">7</div>
+                <div class="text-xs text-[#a6bddb] mt-0.5">Live Simulators</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+                <div class="text-sm font-mono font-bold text-[#e7f1ff]">₱910,480</div>
+                <div class="text-xs text-[#a6bddb] mt-0.5">Lab Asset Valuation</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+                <div class="text-sm font-mono font-bold text-[#04e2b9]">C++ • Java<br/>SQL • Excel</div>
+                <div class="text-xs text-[#a6bddb] mt-0.5">Verified Stack</div>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-[#a6bddb]">Source Repository Links</div>
+              <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                <a href="https://drive.google.com/drive/u/0/folders/1txK3j1Ot1KpjOaAFFyWzXZ7quc2TC4yP" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl surface-elevated hover:border-[#04e2b9] text-center text-[#e7f1ff] transition">
+                  Root Drive Folder ↗
+                </a>
+                <a href="#repo-guide" class="px-3 py-2 rounded-xl surface-elevated hover:border-[#ff9fbe] text-center text-[#ff9fbe] transition">
+                  GitHub Setup Guide ↓
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: CS001 — INTRODUCTION TO COMPUTING                        -->
+    <!-- =================================================================== -->
+    <section id="cs001" data-course="cs001" class="course-section space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(231,241,255,0.14)] pb-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#04e2b9]">Course 01 • Computing Fundamentals</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#e7f1ff] mt-1">CS001 — Introduction to Computing</h2>
+          <p class="text-sm text-[#a6bddb] mt-1">Automated laboratory inventory tracking, algorithmic BMI decision flowcharts, workstation hardware guides, and industry infographics.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#071636] border border-[rgba(231,241,255,0.14)] text-[#ff9fbe] text-xs font-mono font-semibold">
+          7 Course Deliverables
+        </span>
+      </div>
+
+      <!-- CS001 Project 1: Computer Laboratory Inventory & Equipment Tracker -->
+      <div class="rounded-2xl surface-card overflow-hidden shadow-lg">
+        <div class="p-6 border-b border-[rgba(231,241,255,0.14)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-[#04e2b9]/15 text-[#04e2b9] text-xs font-mono font-semibold">Excel Workbook Output</span>
+              <span class="text-xs font-mono text-[#a6bddb]">Dulagan_BeaKate_LabInventory.xlsx</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#e7f1ff] mt-1.5">Computer Laboratory Inventory &amp; Equipment Tracker</h3>
+            <p class="text-sm text-[#a6bddb] mt-0.5">Tracks 159 lab units worth <strong class="text-[#04e2b9]">₱910,480.00</strong> across 10 hardware items with automated <code class="font-mono text-[#ff9fbe]">IF(Qty&lt;=5)</code> low-stock flags and live <code class="font-mono text-[#04e2b9]">XLOOKUP</code> queries.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="switchTab('inv', 'output')" id="btn-inv-output" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#04e2b9] text-[#030c23] transition">Live Workbook Output</button>
+            <button onclick="switchTab('inv', 'formulas')" id="btn-inv-formulas" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0b204a] text-[#e7f1ff] border border-[rgba(231,241,255,0.14)] hover:border-[#04e2b9] transition">Excel Formulas</button>
+          </div>
+        </div>
+
+        <!-- Live Workbook Output Panel -->
+        <div id="panel-inv-output" class="p-6 space-y-6">
+          <!-- KPI Summary Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="p-3.5 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+              <div class="text-[11px] font-mono uppercase text-[#a6bddb]">Total Units</div>
+              <div class="text-xl font-extrabold font-mono text-[#e7f1ff] mt-0.5">159</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#030c23] border border-[#04e2b9]/40">
+              <div class="text-[11px] font-mono uppercase text-[#a6bddb]">Total Valuation</div>
+              <div class="text-xl font-extrabold font-mono text-[#04e2b9] mt-0.5">₱910,480.00</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+              <div class="text-[11px] font-mono uppercase text-[#a6bddb]">Avg Unit Cost</div>
+              <div class="text-xl font-extrabold font-mono text-[#e7f1ff] mt-0.5">₱6,697.00</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+              <div class="text-[11px] font-mono uppercase text-[#a6bddb]">Highest Cost</div>
+              <div class="text-xl font-extrabold font-mono text-[#e7f1ff] mt-0.5">₱25,000.00</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#030c23] border border-[#ff9fbe]/40 col-span-2 sm:col-span-1">
+              <div class="text-[11px] font-mono uppercase text-[#a6bddb]">Low Stock Alerts</div>
+              <div class="text-xl font-extrabold font-mono text-[#ff9fbe] mt-0.5">4 Items</div>
+            </div>
+          </div>
+
+          <!-- XLOOKUP Interactive Widget & Filter Controls -->
+          <div class="grid lg:grid-cols-12 gap-4 items-stretch">
+            <div class="lg:col-span-5 p-4 rounded-xl surface-elevated flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-mono font-bold text-[#04e2b9]">Live XLOOKUP Simulator (EQ001–EQ010)</span>
+                  <span class="text-[11px] font-mono text-[#ff9fbe]">Cell H2</span>
+                </div>
+                <select id="inv-lookup-select" class="mt-2 w-full px-3 py-2 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] text-sm font-medium focus:outline-none focus:border-[#04e2b9]">
+                  <option value="EQ001">EQ001 — Desktop Computer (System Unit)</option>
+                  <option value="EQ002">EQ002 — Monitor (Display)</option>
+                  <option value="EQ003">EQ003 — Keyboard (Peripheral)</option>
+                  <option value="EQ004">EQ004 — Mouse (Peripheral)</option>
+                  <option value="EQ005" selected>EQ005 — Projector (AV Equipment • Low Stock)</option>
+                  <option value="EQ006">EQ006 — Printer (Office Hardware • Low Stock)</option>
+                  <option value="EQ007">EQ007 — Mouse Pad (Accessory • Low Stock)</option>
+                  <option value="EQ008">EQ008 — Speaker (AV Equipment)</option>
+                  <option value="EQ009">EQ009 — Extension Cord (Power • Low Stock)</option>
+                  <option value="EQ010">EQ010 — Webcam (AV Equipment)</option>
+                </select>
+              </div>
+              <div id="inv-lookup-result" class="p-3.5 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)] text-xs sm:text-sm space-y-1.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 p-4 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)] flex flex-col justify-between gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#a6bddb]">Filter Inventory Rows</span>
+                <div class="flex flex-wrap gap-2">
+                  <input id="inv-search" type="text" placeholder="Search ID, item, category..." class="px-3 py-1.5 rounded-lg bg-[#071636] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] placeholder-[#a6bddb]/60 text-xs focus:outline-none focus:border-[#04e2b9]" />
+                  <select id="inv-category-filter" class="px-3 py-1.5 rounded-lg bg-[#071636] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] text-xs focus:outline-none focus:border-[#04e2b9]">
+                    <option value="ALL">All Categories</option>
+                    <option value="Computing">Computing</option>
+                    <option value="Peripheral">Peripheral</option>
+                    <option value="AV Equipment">AV Equipment</option>
+                    <option value="Power & Office">Power &amp; Office</option>
+                  </select>
+                  <select id="inv-status-filter" class="px-3 py-1.5 rounded-lg bg-[#071636] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] text-xs focus:outline-none focus:border-[#04e2b9]">
+                    <option value="ALL">All Conditions (10)</option>
+                    <option value="Low Stock">Low Stock Only (4)</option>
+                    <option value="In Stock">In Stock Only (6)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="overflow-x-auto max-h-64 rounded-xl border border-[rgba(231,241,255,0.14)]">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-[#0b204a] text-[#e7f1ff] font-mono font-semibold sticky top-0">
+                    <tr>
+                      <th class="py-2.5 px-3">ID</th>
+                      <th class="py-2.5 px-3">Equipment</th>
+                      <th class="py-2.5 px-3">Category</th>
+                      <th class="py-2.5 px-3 text-right">Qty</th>
+                      <th class="py-2.5 px-3 text-right">Unit Cost</th>
+                      <th class="py-2.5 px-3 text-right">Total</th>
+                      <th class="py-2.5 px-3">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inv-table-body" class="divide-y divide-[rgba(231,241,255,0.1)] bg-[#071636] font-mono">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Excel Formulas Panel -->
+        <div id="panel-inv-formulas" class="hidden p-6 bg-[#030c23] text-[#e7f1ff] font-mono text-xs sm:text-sm overflow-x-auto">
+          <div class="flex items-center justify-between mb-3 text-[#a6bddb] text-xs">
+            <span>Dulagan_BeaKate_LabInventory.xlsx — Verified Spreadsheet Formulas</span>
+            <button onclick="copyTextFromId('code-inv-formulas')" class="px-3 py-1 rounded-lg bg-[#0b204a] hover:bg-[#04e2b9] hover:text-[#030c23] text-[#e7f1ff] font-semibold transition">Copy Formulas</button>
+          </div>
+          <pre id="code-inv-formulas" class="code-pre leading-relaxed text-[#04e2b9]">/* Row Valuation Formula (Column E) */
+=C2*D2
+
+/* Low-Stock Conditional Alert Formula (Column F) */
+=IF(C2&lt;=5, "Low Stock", "In Stock")
+
+/* Summary Dashboard Aggregations */
+Total Units:       =SUM(C2:C11)          --&gt; 159
+Total Valuation:   =SUM(E2:E11)          --&gt; ₱910,480.00
+Average Unit Cost: =AVERAGE(D2:D11)      --&gt; ₱6,697.00
+Highest Unit Cost: =MAX(D2:D11)          --&gt; ₱25,000.00
+Lowest Unit Cost:  =MIN(D2:D11)          --&gt; ₱120.00
+
+/* Interactive Equipment Lookup Cell (H2) */
+=XLOOKUP(H2, A2:A11, B2:F11, "Equipment ID Not Found")</pre>
+        </div>
+      </div>
+
+      <!-- CS001 Project 2 & 3 Grid: BMI Flowchart Simulator + Reference Cards -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- BMI Flowchart & Pseudocode Simulator -->
+        <div class="lg:col-span-7 rounded-2xl surface-card overflow-hidden flex flex-col justify-between">
+          <div class="p-6 border-b border-[rgba(231,241,255,0.14)] flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-[#ff9fbe]/15 text-[#ff9fbe] text-xs font-mono font-semibold">Activity 2 • Flowchart</span>
+                <span class="text-xs font-mono text-[#a6bddb]">Activity2_BMI_FlowchartDesign.pdf</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#e7f1ff] mt-1">Interactive BMI Flowchart &amp; Pseudocode Simulator</h3>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="switchTab('bmi', 'output')" id="btn-bmi-output" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#04e2b9] text-[#030c23]">Flowchart Output</button>
+              <button onclick="switchTab('bmi', 'code')" id="btn-bmi-code" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0b204a] text-[#e7f1ff] border border-[rgba(231,241,255,0.14)]">C++ Pseudocode</button>
+            </div>
+          </div>
+
+          <div id="panel-bmi-output" class="p-6 grid sm:grid-cols-2 gap-4 items-center">
+            <div class="space-y-3.5 p-4 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+              <div>
+                <label class="text-xs font-semibold text-[#a6bddb] flex justify-between">
+                  <span>Weight (kg)</span>
+                  <span id="bmi-weight-val" class="font-mono text-[#04e2b9] font-bold">60 kg</span>
+                </label>
+                <input id="bmi-weight" type="range" min="35" max="150" value="60" class="w-full mt-1.5" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-[#a6bddb] flex justify-between">
+                  <span>Height (m)</span>
+                  <span id="bmi-height-val" class="font-mono text-[#04e2b9] font-bold">1.65 m</span>
+                </label>
+                <input id="bmi-height" type="range" min="1.30" max="2.10" step="0.01" value="1.65" class="w-full mt-1.5" />
+              </div>
+              <div class="pt-2 border-t border-[rgba(231,241,255,0.14)] flex items-baseline justify-between">
+                <span class="text-xs text-[#a6bddb]">BMI = w / (h * h):</span>
+                <span id="bmi-result-num" class="text-2xl font-extrabold font-mono text-[#04e2b9]">22.04</span>
+              </div>
+              <div id="bmi-result-badge" class="text-center py-2 px-3 rounded-lg bg-[#04e2b9]/15 border border-[#04e2b9]/40 text-[#04e2b9] text-xs font-mono font-bold">
+                Normal Weight
+              </div>
+            </div>
+
+            <!-- Flowchart Decision Nodes -->
+            <div class="space-y-2 font-mono text-xs">
+              <div id="flow-under" class="p-2.5 rounded-xl border border-[rgba(231,241,255,0.14)] bg-[#030c23] transition">
+                <div class="font-bold text-[#e7f1ff]">IF (BMI &lt; 18.5)</div>
+                <div class="text-[#a6bddb]">→ Output: "Underweight"</div>
+              </div>
+              <div id="flow-normal" class="p-2.5 rounded-xl border-2 border-[#04e2b9] bg-[#04e2b9]/15 text-[#e7f1ff] transition">
+                <div class="font-bold text-[#04e2b9]">ELSE IF (BMI &lt;= 24.9)</div>
+                <div>→ Output: "Normal Weight"</div>
+              </div>
+              <div id="flow-over" class="p-2.5 rounded-xl border border-[rgba(231,241,255,0.14)] bg-[#030c23] transition">
+                <div class="font-bold text-[#e7f1ff]">ELSE IF (BMI &lt;= 29.9)</div>
+                <div class="text-[#a6bddb]">→ Output: "Overweight"</div>
+              </div>
+              <div id="flow-obese" class="p-2.5 rounded-xl border border-[rgba(231,241,255,0.14)] bg-[#030c23] transition">
+                <div class="font-bold text-[#e7f1ff]">ELSE (BMI &gt; 29.9)</div>
+                <div class="text-[#a6bddb]">→ Output: "Obese"</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="panel-bmi-code" class="hidden p-6 bg-[#030c23] font-mono text-xs overflow-x-auto">
+            <div class="flex items-center justify-between mb-2 text-[#a6bddb]">
+              <span>BMI Classification Algorithm (C++ / Pseudocode)</span>
+              <button onclick="copyTextFromId('code-bmi-cpp')" class="px-2.5 py-1 rounded-lg bg-[#0b204a] text-[#e7f1ff]">Copy Code</button>
+            </div>
+            <pre id="code-bmi-cpp" class="code-pre leading-relaxed text-[#04e2b9]">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double weight, height, bmi;
+    cout &lt;&lt; "Enter weight (kg): "; cin &gt;&gt; weight;
+    cout &lt;&lt; "Enter height (m): ";  cin &gt;&gt; height;
+
+    bmi = weight / (height * height);
+    cout &lt;&lt; "BMI: " &lt;&lt; bmi &lt;&lt; endl;
+
+    if (bmi &lt; 18.5)       cout &lt;&lt; "Category: Underweight\n";
+    else if (bmi &lt;= 24.9) cout &lt;&lt; "Category: Normal Weight\n";
+    else if (bmi &lt;= 29.9) cout &lt;&lt; "Category: Overweight\n";
+    else                  cout &lt;&lt; "Category: Obese\n";
+    return 0;
+}</pre>
+          </div>
+        </div>
+
+        <!-- Workstation Hardware & Internet Concepts Reference Cards -->
+        <div class="lg:col-span-5 rounded-2xl surface-card p-6 flex flex-col justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-[#04e2b9]/15 text-[#04e2b9] text-xs font-mono font-semibold">Hardware &amp; Industry Manuals</span>
+            <h3 class="text-lg font-bold text-[#e7f1ff] mt-1.5">Workstation &amp; Internet Concepts Reference</h3>
+            <p class="text-xs text-[#a6bddb] mt-0.5">Synthesized deliverables from Lab Orientation, Word Activity 1, and CS001 Infographics.</p>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-[#04e2b9]">1. Lab Workstation &amp; Safety SOPs</span>
+                <span class="font-mono text-[10px] text-[#a6bddb]">LabOrientation.pptx</span>
+              </div>
+              <p class="text-[#a6bddb] mt-1 leading-relaxed">Architecture guide covering CPU ALU/CU cycles, DDR4/DDR5 RAM volatile workspace, NVMe SSD storage, GPU rendering pipelines, and surge-protected lab workstation boot protocols.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-[#ff9fbe]">2. Internet vs. World Wide Web Infographic</span>
+                <span class="font-mono text-[10px] text-[#a6bddb]">InternetConcepts.png</span>
+              </div>
+              <p class="text-[#a6bddb] mt-1 leading-relaxed">Contrasts physical TCP/IP packet-switched infrastructure (Internet) against HTTP/HTTPS hypertext protocols, DNS resolution, and web browsers (WWW).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-[#e7f1ff]">3. IT Career Analysis: Video Game Developer</span>
+                <span class="font-mono text-[10px] text-[#a6bddb]">ITCareerInfographic.pdf</span>
+              </div>
+              <p class="text-[#a6bddb] mt-1 leading-relaxed">Maps BSEMC Gamification &amp; Design competencies: C++/C# gameplay programming, real-time physics loops, shader pipelines, and interactive level UX.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: CS102 — COMPUTER PROGRAMMING 1                           -->
+    <!-- =================================================================== -->
+    <section id="cs102" data-course="cs102" class="course-section space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(231,241,255,0.14)] pb-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#04e2b9]">Course 02 • C++ &amp; Java Software Engineering</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#e7f1ff] mt-1">CS102 — Computer Programming 1</h2>
+          <p class="text-sm text-[#a6bddb] mt-1">Interactive browser console replicas for my Java Personal Budget Tracker, C++ RPG Midterm Exam, and C++ Rock, Paper, Scissors lab.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#071636] border border-[#04e2b9]/40 text-[#04e2b9] text-xs font-mono font-semibold">
+          3 Live Console Simulators
+        </span>
+      </div>
+
+      <!-- CS102 Project 1: Personal Budget Tracker (Java Final Project) -->
+      <div class="rounded-2xl surface-card overflow-hidden shadow-lg">
+        <div class="p-6 border-b border-[rgba(231,241,255,0.14)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-[#04e2b9]/15 text-[#04e2b9] text-xs font-mono font-semibold">Java Final Project</span>
+              <span class="text-xs font-mono text-[#a6bddb]">PersonalBudgetTracker.java</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#e7f1ff] mt-1.5">Personal Budget Tracker — Full 8-Action Java Console Replica</h3>
+            <p class="text-sm text-[#a6bddb] mt-0.5">Execute all 8 menu options: add validated expenses, inspect category subtotals, query Weeks 1–4, render <code class="font-mono text-[#ff9fbe]">#</code> ASCII bar charts (1 # ≈ 5%), and export <code class="font-mono text-[#04e2b9]">budget_data.csv</code>.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="switchTab('pbt', 'output')" id="btn-pbt-output" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#04e2b9] text-[#030c23] transition">Live Java Console</button>
+            <button onclick="switchTab('pbt', 'code')" id="btn-pbt-code" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0b204a] text-[#e7f1ff] border border-[rgba(231,241,255,0.14)] hover:border-[#04e2b9] transition">PersonalBudgetTracker.java</button>
+          </div>
+        </div>
+
+        <!-- Live Java Console Simulator -->
+        <div id="panel-pbt-output" class="p-6 grid lg:grid-cols-12 gap-6">
+          <!-- Left Controls: All 8 Menu Actions + Add Expense Form -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#04e2b9]">Java Menu Actions (2–8)</span>
+                <span class="text-[11px] font-mono text-[#a6bddb]">Switch-Case Control</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                <button onclick="pbtRunMenu(2)" class="p-2.5 rounded-xl surface-elevated hover:border-[#04e2b9] text-[#e7f1ff] text-left transition">2. All &amp; Subtotals</button>
+                <button onclick="pbtRunMenu(5)" class="p-2.5 rounded-xl surface-elevated hover:border-[#04e2b9] text-[#e7f1ff] text-left transition">5. ASCII Bar Chart (#)</button>
+                <button onclick="pbtRunMenu(3)" class="p-2.5 rounded-xl surface-elevated hover:border-[#04e2b9] text-[#e7f1ff] text-left transition">3. Weekly Total</button>
+                <button onclick="pbtRunMenu(4)" class="p-2.5 rounded-xl surface-elevated hover:border-[#04e2b9] text-[#e7f1ff] text-left transition">4. Monthly &amp; Avg</button>
+                <button onclick="downloadBudgetCsv()" class="p-2.5 rounded-xl surface-elevated hover:border-[#04e2b9] text-[#04e2b9] text-left transition">6. Download CSV ↓</button>
+                <button onclick="pbtRunMenu(7)" class="p-2.5 rounded-xl surface-elevated hover:border-[#04e2b9] text-[#e7f1ff] text-left transition">7. Load Sample Data</button>
+                <button onclick="pbtRunMenu(8)" class="col-span-2 p-2 rounded-xl bg-[#ff9fbe]/10 border border-[#ff9fbe]/40 hover:bg-[#ff9fbe]/20 text-[#ff9fbe] text-center transition">8. Reset / Clear All Records</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <label class="text-xs text-[#a6bddb]">Week Filter (Action #3):</label>
+                <select id="pbt-week-select" onchange="pbtRunMenu(3)" class="px-2.5 py-1 rounded-lg bg-[#071636] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] text-xs font-mono">
+                  <option value="1">Week 1 (Days 1–7)</option>
+                  <option value="2">Week 2 (Days 8–14)</option>
+                  <option value="3">Week 3 (Days 15–21)</option>
+                  <option value="4">Week 4 (Days 22–31)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Action 1: Add Daily Expense Form -->
+            <form id="pbt-add-form" class="p-4 rounded-xl surface-elevated space-y-3">
+              <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#ff9fbe]">Action 1: Add Daily Expense</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#a6bddb] mb-1">Category</label>
+                  <select id="pbt-cat" class="w-full px-2.5 py-1.5 rounded-lg bg-[#030c23] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] text-xs">
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Bills & Utilities">Bills &amp; Utilities</option>
+                    <option value="School / Supplies">School / Supplies</option>
+                    <option value="Entertainment">Entertainment</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#a6bddb] mb-1">Period</label>
+                  <select id="pbt-period" class="w-full px-2.5 py-1.5 rounded-lg bg-[#030c23] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] text-xs">
+                    <option value="WEEKLY">WEEKLY</option>
+                    <option value="MONTHLY">MONTHLY</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#a6bddb] mb-1">Day (1–31)</label>
+                  <input id="pbt-day" type="number" min="1" max="31" value="12" required class="w-full px-2.5 py-1.5 rounded-lg bg-[#030c23] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] text-xs font-mono" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#a6bddb] mb-1">Amount (PHP)</label>
+                  <input id="pbt-amount" type="number" step="0.01" min="0.01" value="245.50" required class="w-full px-2.5 py-1.5 rounded-lg bg-[#030c23] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] text-xs font-mono" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#a6bddb] mb-1">Note / Description</label>
+                <input id="pbt-note" type="text" value="Campus lunch & iced coffee" required class="w-full px-2.5 py-1.5 rounded-lg bg-[#030c23] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] text-xs" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-[#04e2b9] hover:bg-[#04e2b9]/90 text-[#030c23] text-xs font-extrabold shadow-sm transition">
+                + Execute Action 1: Add Expense
+              </button>
+            </form>
+          </div>
+
+          <!-- Right Terminal Screen -->
+          <div class="lg:col-span-7 flex flex-col rounded-2xl bg-[#030c23] border border-[rgba(231,241,255,0.14)] overflow-hidden">
+            <div class="px-4 py-2.5 bg-[#0b204a] border-b border-[rgba(231,241,255,0.14)] flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-[#ff9fbe]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#e7f1ff]/50"></span>
+                <span class="w-3 h-3 rounded-full bg-[#04e2b9]"></span>
+                <span class="ml-2 text-xs font-mono text-[#e7f1ff]">java PersonalBudgetTracker</span>
+              </div>
+              <button onclick="pbtRunMenu(6)" class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#030c23] border border-[rgba(231,241,255,0.14)] hover:border-[#04e2b9] text-[#04e2b9] transition">
+                Preview CSV Raw
+              </button>
+            </div>
+            <pre id="pbt-terminal" class="p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-relaxed text-[#04e2b9] overflow-x-auto max-h-[450px] overflow-y-auto terminal-scanline"></pre>
+          </div>
+        </div>
+
+        <!-- Java Source Code Panel -->
+        <div id="panel-pbt-code" class="hidden p-6 bg-[#030c23] text-[#e7f1ff] font-mono text-xs overflow-x-auto">
+          <div class="flex items-center justify-between mb-3 text-[#a6bddb]">
+            <span>PersonalBudgetTracker.java (Parallel Arrays, Range Validation &amp; File I/O)</span>
+            <button onclick="copyTextFromId('code-pbt-java')" class="px-3 py-1 rounded-lg bg-[#0b204a] hover:bg-[#04e2b9] hover:text-[#030c23] text-[#e7f1ff] font-semibold transition">Copy Java Code</button>
+          </div>
+          <pre id="code-pbt-java" class="code-pre leading-relaxed text-[#e7f1ff] max-h-[460px] overflow-y-auto">import java.io.*;
+import java.util.*;
+
+public class PersonalBudgetTracker {
+    static final int MAX_EXPENSES = 500;
+    static final int MAX_CATEGORIES = 30;
+    static final String DATA_FILE = "budget_data.csv";
+
+    static String[] categories = new String[MAX_CATEGORIES];
+    static int categoryCount = 0;
+
+    static String[] expCategory = new String[MAX_EXPENSES];
+    static String[] expPeriod = new String[MAX_EXPENSES];
+    static int[] expDay = new int[MAX_EXPENSES];
+    static String[] expNote = new String[MAX_EXPENSES];
+    static double[] expAmount = new double[MAX_EXPENSES];
+    static int expenseCount = 0;
+
+    public static void printCategoryChart() {
+        double grandTotal = 0;
+        for (int i = 0; i &lt; expenseCount; i++) grandTotal += expAmount[i];
+        System.out.println("\n=== TEXT-BASED EXPENSE CHART (1 # = ~5%) ===");
+        for (int c = 0; c &lt; categoryCount; c++) {
+            double catTotal = 0;
+            for (int i = 0; i &lt; expenseCount; i++) {
+                if (expCategory[i].equalsIgnoreCase(categories[c])) catTotal += expAmount[i];
+            }
+            double pct = (grandTotal &gt; 0) ? (catTotal / grandTotal) * 100.0 : 0;
+            int hashes = (int) Math.round(pct / 5.0);
+            String bar = "#".repeat(Math.max(0, hashes));
+            System.out.printf("%-18s | %-20s %5.1f%% (PHP %.2f)%n", categories[c], bar, pct, catTotal);
+        }
+    }
+
+    public static void saveToFile() {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(DATA_FILE))) {
+            pw.println("CATEGORIES");
+            for (int i = 0; i &lt; categoryCount; i++) pw.println(categories[i]);
+            pw.println("EXPENSES");
+            for (int i = 0; i &lt; expenseCount; i++) {
+                pw.printf("%s,%s,%d,%s,%.2f%n",
+                    expCategory[i], expPeriod[i], expDay[i], expNote[i].replace(",", ";"), expAmount[i]);
+            }
+            System.out.println("Saved " + expenseCount + " expenses to " + DATA_FILE);
+        } catch (IOException e) {
+            System.out.println("Error saving file: " + e.getMessage());
+        }
+    }
+}</pre>
+        </div>
+      </div>
+
+      <!-- CS102 Project 2 & 3 Grid: RPG Battle Midterm + Rock Paper Scissors & ASCII Art -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- RPG Battle Encounter Simulator (Midterm) -->
+        <div class="lg:col-span-7 rounded-2xl surface-card overflow-hidden flex flex-col">
+          <div class="p-6 border-b border-[rgba(231,241,255,0.14)] flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-[#ff9fbe]/15 text-[#ff9fbe] text-xs font-mono font-semibold">C++ Midterm Exam</span>
+                <span class="text-xs font-mono text-[#a6bddb]">Dulagan_RPG_Midterm.cpp</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#e7f1ff] mt-1">RPG Battle Encounter Simulator (11-Case Test Bench)</h3>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="switchTab('rpg', 'output')" id="btn-rpg-output" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#04e2b9] text-[#030c23]">Play C++ Output</button>
+              <button onclick="switchTab('rpg', 'code')" id="btn-rpg-code" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0b204a] text-[#e7f1ff] border border-[rgba(231,241,255,0.14)]">C++ Code</button>
+            </div>
+          </div>
+
+          <div id="panel-rpg-output" class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <!-- Monster Selector & Custom Roll Controls -->
+            <div class="grid sm:grid-cols-2 gap-3 bg-[#030c23] p-3.5 rounded-xl border border-[rgba(231,241,255,0.14)]">
+              <div>
+                <label class="block text-[11px] font-mono text-[#a6bddb] mb-1">1. Choose Monster (1–3):</label>
+                <select id="rpg-monster-select" onchange="rpgUpdateMonsterFromSelect()" class="w-full px-2.5 py-1.5 rounded-lg bg-[#071636] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] text-xs font-mono">
+                  <option value="0">1: Giant Bat [Flying • 70% Sword / 20% Fire]</option>
+                  <option value="1">2: Wild Wolf [Land • 20% Sword / 70% Fire]</option>
+                  <option value="2">3: Goblin [Land • 20% Sword / 70% Fire]</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-[#a6bddb] mb-1">RNG Roll Mode (evadeRoll 1–100):</label>
+                <div class="flex items-center gap-2">
+                  <select id="rpg-roll-mode" onchange="toggleCustomRollInput()" class="px-2.5 py-1.5 rounded-lg bg-[#071636] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] text-xs font-mono">
+                    <option value="random">Random RNG (1–100)</option>
+                    <option value="custom">Custom Test Roll</option>
+                  </select>
+                  <input id="rpg-custom-roll" type="number" min="1" max="100" value="15" class="hidden w-20 px-2 py-1.5 rounded-lg bg-[#071636] border border-[#04e2b9] text-[#04e2b9] text-xs font-mono" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 text-xs font-semibold">
+              <button onclick="rpgTakeTurn(1)" class="p-3 rounded-xl surface-elevated hover:border-[#04e2b9] text-[#e7f1ff] transition text-center">
+                1. Sword Attack<br/><span class="text-[11px] font-mono text-[#04e2b9]">(20 DMG)</span>
+              </button>
+              <button onclick="rpgTakeTurn(2)" class="p-3 rounded-xl surface-elevated hover:border-[#ff9fbe] text-[#e7f1ff] transition text-center">
+                2. Cast Fireball<br/><span class="text-[11px] font-mono text-[#ff9fbe]">(30 DMG)</span>
+              </button>
+              <button onclick="rpgTakeTurn(3)" class="p-3 rounded-xl surface-elevated hover:border-[#e7f1ff] text-[#e7f1ff] transition text-center">
+                3. Run Away<br/><span class="text-[11px] font-mono text-[#a6bddb]">(Escape)</span>
+              </button>
+            </div>
+
+            <pre id="rpg-terminal" class="p-4 rounded-xl bg-[#030c23] text-[#ff9fbe] font-mono text-xs leading-relaxed overflow-x-auto border border-[rgba(231,241,255,0.14)] min-h-[160px]"></pre>
+          </div>
+
+          <div id="panel-rpg-code" class="hidden p-6 bg-[#030c23] text-[#e7f1ff] font-mono text-xs overflow-x-auto">
+            <div class="flex items-center justify-between mb-2 text-[#a6bddb]">
+              <span>Dulagan_RPG_Midterm.cpp (Nested Conditional Combat Engine)</span>
+              <button onclick="copyTextFromId('code-rpg-cpp')" class="px-2.5 py-1 rounded-lg bg-[#0b204a] text-[#e7f1ff]">Copy C++</button>
+            </div>
+            <pre id="code-rpg-cpp" class="code-pre leading-relaxed text-[#ff9fbe]">#include &lt;iostream&gt;
+#include &lt;cstdlib&gt;
+#include &lt;ctime&gt;
+using namespace std;
+
+int main() {
+    srand(time(0));
+    int mChoice, action, monsterHP = 30;
+    string monsterName, monsterType;
+    cout &lt;&lt; "Choose Monster (1: Giant Bat, 2: Wild Wolf, 3: Goblin): ";
+    cin &gt;&gt; mChoice;
+
+    if (mChoice == 1)      { monsterName = "Giant Bat"; monsterType = "Flying"; }
+    else if (mChoice == 2) { monsterName = "Wild Wolf"; monsterType = "Land"; }
+    else                   { monsterName = "Goblin";    monsterType = "Land"; }
+
+    int evadeRoll = rand() % 100 + 1;
+    if (action == 1) { // Sword Attack (20 dmg)
+        int evadeChance = (monsterType == "Flying") ? 70 : 20;
+        if (evadeRoll &lt;= evadeChance) cout &lt;&lt; monsterName &lt;&lt; " evaded your sword!\n";
+        else { monsterHP -= 20; cout &lt;&lt; "Hit! Remaining HP: " &lt;&lt; monsterHP &lt;&lt; "\n"; }
+    } else if (action == 2) { // Cast Fireball (30 dmg)
+        int evadeChance = (monsterType == "Land") ? 70 : 20;
+        if (evadeRoll &lt;= evadeChance) cout &lt;&lt; monsterName &lt;&lt; " dodged Fireball!\n";
+        else { monsterHP -= 30; cout &lt;&lt; "Critical burn! " &lt;&lt; monsterName &lt;&lt; " defeated!\n"; }
+    } else if (action == 3) {
+        cout &lt;&lt; "You ran away safely!\n";
+    }
+    return 0;
+}</pre>
+          </div>
+        </div>
+
+        <!-- Rock Paper Scissors & ASCII Art Showcase -->
+        <div class="lg:col-span-5 rounded-2xl surface-card overflow-hidden flex flex-col justify-between">
+          <div class="p-6 border-b border-[rgba(231,241,255,0.14)] flex items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#04e2b9]/15 text-[#04e2b9] text-xs font-mono font-semibold">C++ Compound Logic</span>
+              <h3 class="text-lg font-bold text-[#e7f1ff] mt-1">Rock, Paper, Scissors &amp; ASCII Output</h3>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="switchTab('rps', 'output')" id="btn-rps-output" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#04e2b9] text-[#030c23]">Play</button>
+              <button onclick="switchTab('rps', 'code')" id="btn-rps-code" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#0b204a] text-[#e7f1ff] border border-[rgba(231,241,255,0.14)]">C++</button>
+            </div>
+          </div>
+
+          <div id="panel-rps-output" class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <!-- Scoreboard -->
+            <div class="grid grid-cols-3 gap-2 text-center font-mono text-xs">
+              <div class="p-2 rounded-xl bg-[#030c23] border border-[#04e2b9]/40">
+                <div class="text-[10px] text-[#a6bddb]">WINS</div>
+                <div id="rps-wins" class="text-base font-extrabold text-[#04e2b9]">0</div>
+              </div>
+              <div class="p-2 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+                <div class="text-[10px] text-[#a6bddb]">DRAWS</div>
+                <div id="rps-draws" class="text-base font-extrabold text-[#e7f1ff]">0</div>
+              </div>
+              <div class="p-2 rounded-xl bg-[#030c23] border border-[#ff9fbe]/40">
+                <div class="text-[10px] text-[#a6bddb]">LOSSES</div>
+                <div id="rps-losses" class="text-base font-extrabold text-[#ff9fbe]">0</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="playRps('Rock')" class="py-2.5 px-2 rounded-xl surface-elevated hover:border-[#04e2b9] text-[#e7f1ff] text-xs font-bold transition">🪨 Rock</button>
+              <button onclick="playRps('Paper')" class="py-2.5 px-2 rounded-xl surface-elevated hover:border-[#04e2b9] text-[#e7f1ff] text-xs font-bold transition">📄 Paper</button>
+              <button onclick="playRps('Scissors')" class="py-2.5 px-2 rounded-xl surface-elevated hover:border-[#04e2b9] text-[#e7f1ff] text-xs font-bold transition">✂️ Scissors</button>
+            </div>
+
+            <pre id="rps-terminal" class="p-3.5 rounded-xl bg-[#030c23] text-[#04e2b9] font-mono text-xs leading-relaxed border border-[rgba(231,241,255,0.14)]">Select Rock, Paper, or Scissors to evaluate compound && / || logic...</pre>
+
+            <!-- Basic C++ Lab Activity: 3D ASCII Name Output -->
+            <div class="rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)] p-3">
+              <div class="text-[10px] font-mono text-[#a6bddb] mb-1">Basic_Cpp_LabActivity.pdf — Console 3D ASCII Banner:</div>
+              <pre class="font-mono text-[10px] leading-tight text-[#ff9fbe] overflow-x-auto"> ____   _____    _      _  __    _    _____ _____ 
+| __ ) | ____|  / \    | |/ /   / \  |_   _| ____|
+|  _ \ |  _|   / _ \   | ' /   / _ \   | | |  _|  
+| |_) || |___ / ___ \  | . \  / ___ \  | | | |___ 
+|____/ |_____/_/   \_\ |_|\_\/_/   \_\ |_| |_____|</pre>
+            </div>
+          </div>
+
+          <div id="panel-rps-code" class="hidden p-6 bg-[#030c23] font-mono text-xs overflow-x-auto">
+            <pre class="code-pre leading-relaxed text-[#04e2b9]">// Dulagan_RockPaperScissors.cpp
+string choices[3] = {"Rock", "Paper", "Scissors"};
+string computerChoice = choices[rand() % 3];
+
+if (playerChoice == computerChoice) {
+    cout &lt;&lt; "It's a Draw!\n";
+} else if ((playerChoice == "Rock" &amp;&amp; computerChoice == "Scissors") ||
+           (playerChoice == "Paper" &amp;&amp; computerChoice == "Rock") ||
+           (playerChoice == "Scissors" &amp;&amp; computerChoice == "Paper")) {
+    cout &lt;&lt; "You Win!\n";
+} else {
+    cout &lt;&lt; "Computer Wins!\n";
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: CS105 — INFORMATION MANAGEMENT                           -->
+    <!-- =================================================================== -->
+    <section id="cs105" data-course="cs105" class="course-section space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(231,241,255,0.14)] pb-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#04e2b9]">Course 03 • Relational Database Engineering &amp; SQL</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#e7f1ff] mt-1">CS105 — Information Management</h2>
+          <p class="text-sm text-[#a6bddb] mt-1">3NF relational schema (<code class="font-mono text-[#04e2b9]">sme_cs105</code>), live SQL query runner with DML state updates, RBAC security matrix, and backup recovery planner.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#071636] border border-[#ff9fbe]/40 text-[#ff9fbe] text-xs font-mono font-semibold">
+          Pulse &amp; Frame Digital (7 Tables)
+        </span>
+      </div>
+
+      <!-- CS105 Project 1: Pulse & Frame Digital SQL Runner & Schema Explorer -->
+      <div class="rounded-2xl surface-card overflow-hidden shadow-lg">
+        <div class="p-6 border-b border-[rgba(231,241,255,0.14)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-[#04e2b9]/15 text-[#04e2b9] text-xs font-mono font-semibold">MariaDB / MySQL Capstone</span>
+              <span class="text-xs font-mono text-[#a6bddb]">sme_cs105 • Pulse &amp; Frame Digital</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#e7f1ff] mt-1.5">Interactive SQL Query Runner &amp; 3NF Relational Schema</h3>
+            <p class="text-sm text-[#a6bddb] mt-0.5">Execute multi-table <code class="font-mono text-[#04e2b9]">INNER JOIN</code>, <code class="font-mono text-[#04e2b9]">GROUP BY / HAVING</code>, subqueries, and live <code class="font-mono text-[#ff9fbe]">INSERT / UPDATE</code> DML mutations against in-memory tables.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="switchTab('sql', 'output')" id="btn-sql-output" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#04e2b9] text-[#030c23] transition">Live SQL Runner</button>
+            <button onclick="switchTab('sql', 'erd')" id="btn-sql-erd" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0b204a] text-[#e7f1ff] border border-[rgba(231,241,255,0.14)] hover:border-[#04e2b9] transition">3NF ERD (7 Tables)</button>
+            <button onclick="switchTab('sql', 'ddl')" id="btn-sql-ddl" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0b204a] text-[#e7f1ff] border border-[rgba(231,241,255,0.14)] hover:border-[#04e2b9] transition">schema_and_demo.sql</button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Live SQL Runner -->
+        <div id="panel-sql-output" class="p-6 space-y-5">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="runPresetSql('campaigns')" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-[#04e2b9] text-[#e7f1ff] text-xs font-semibold transition">1. Multi-Table INNER JOIN</button>
+            <button onclick="runPresetSql('having')" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-[#04e2b9] text-[#e7f1ff] text-xs font-semibold transition">2. GROUP BY &amp; HAVING</button>
+            <button onclick="runPresetSql('subquery')" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-[#04e2b9] text-[#e7f1ff] text-xs font-semibold transition">3. Subquery (&gt; AVG Budget)</button>
+            <button onclick="runPresetSql('invoices')" class="px-3 py-1.5 rounded-xl surface-elevated hover:border-[#04e2b9] text-[#e7f1ff] text-xs font-semibold transition">4. 3NF Invoice VAT Calc</button>
+            <button onclick="runPresetSql('dml_insert')" class="px-3 py-1.5 rounded-xl bg-[#ff9fbe]/15 border border-[#ff9fbe]/40 hover:bg-[#ff9fbe]/25 text-[#ff9fbe] text-xs font-semibold transition">5. DML: INSERT New Campaign</button>
+            <button onclick="runPresetSql('dml_update')" class="px-3 py-1.5 rounded-xl bg-[#ff9fbe]/15 border border-[#ff9fbe]/40 hover:bg-[#ff9fbe]/25 text-[#ff9fbe] text-xs font-semibold transition">6. DML: UPDATE Invoice to Paid</button>
+          </div>
+
+          <div class="rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)] overflow-hidden">
+            <div class="px-4 py-2 bg-[#0b204a] border-b border-[rgba(231,241,255,0.14)] flex items-center justify-between">
+              <span class="text-xs font-mono text-[#04e2b9]">SQL Query Editor (sme_cs105)</span>
+              <div class="flex gap-2">
+                <button onclick="resetSqlDb()" class="px-2.5 py-1 rounded-lg bg-[#030c23] text-[#a6bddb] hover:text-[#e7f1ff] text-xs font-mono">Reset DB</button>
+                <button onclick="executeCustomSqlBox()" class="px-3 py-1 rounded-lg bg-[#04e2b9] hover:bg-[#04e2b9]/90 text-[#030c23] text-xs font-extrabold transition">▶ Run Query</button>
+              </div>
+            </div>
+            <textarea id="sql-editor" rows="5" class="w-full p-4 bg-[#030c23] text-[#04e2b9] font-mono text-xs sm:text-sm focus:outline-none resize-y"></textarea>
+          </div>
+
+          <!-- Result Grid -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-[#e7f1ff]">Query Output Table</span>
+              <span id="sql-row-count" class="font-mono text-[#04e2b9]">4 rows returned (0.002 sec)</span>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-[rgba(231,241,255,0.14)]">
+              <table class="w-full text-left text-xs">
+                <thead id="sql-result-head" class="bg-[#0b204a] font-mono font-semibold text-[#e7f1ff]"></thead>
+                <tbody id="sql-result-body" class="divide-y divide-[rgba(231,241,255,0.1)] font-mono bg-[#030c23] text-[#e7f1ff]"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: 3NF ERD Schema Cards -->
+        <div id="panel-sql-erd" class="hidden p-6 space-y-4">
+          <div class="p-3.5 rounded-xl bg-[#0b204a] border border-[#04e2b9]/40 text-xs text-[#e7f1ff]">
+            <strong class="text-[#04e2b9]">3NF Normalization Architecture:</strong> Transitive dependencies removed from <code class="font-mono text-[#ff9fbe]">Invoices</code> (total derived via <code class="font-mono">Base_Fee * 1.12</code>), and Many-to-Many employee task allocation resolved via the <code class="font-mono text-[#04e2b9]">DeliverableAssignments</code> bridge entity.
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
+            <div class="p-4 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+              <div class="font-bold text-[#04e2b9] pb-2 border-b border-[rgba(231,241,255,0.14)]">1. Departments</div>
+              <ul class="mt-2 space-y-1 text-[#a6bddb]">
+                <li>🔑 <strong class="text-[#e7f1ff]">Dept_ID</strong> INT PK</li>
+                <li>• Dept_Name VARCHAR(50)</li>
+                <li>• Cost_Center VARCHAR(20)</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+              <div class="font-bold text-[#04e2b9] pb-2 border-b border-[rgba(231,241,255,0.14)]">2. Employees</div>
+              <ul class="mt-2 space-y-1 text-[#a6bddb]">
+                <li>🔑 <strong class="text-[#e7f1ff]">Emp_ID</strong> INT PK</li>
+                <li>🔗 Dept_ID INT FK</li>
+                <li>🔗 Manager_ID INT FK (Self)</li>
+                <li>• Full_Name, Role_Title</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+              <div class="font-bold text-[#04e2b9] pb-2 border-b border-[rgba(231,241,255,0.14)]">3. Clients</div>
+              <ul class="mt-2 space-y-1 text-[#a6bddb]">
+                <li>🔑 <strong class="text-[#e7f1ff]">Client_ID</strong> INT PK</li>
+                <li>• Company_Name VARCHAR</li>
+                <li>• Industry, Contact_Email</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+              <div class="font-bold text-[#04e2b9] pb-2 border-b border-[rgba(231,241,255,0.14)]">4. Campaigns</div>
+              <ul class="mt-2 space-y-1 text-[#a6bddb]">
+                <li>🔑 <strong class="text-[#e7f1ff]">Campaign_ID</strong> INT PK</li>
+                <li>🔗 Client_ID INT FK</li>
+                <li>🔗 Lead_Emp_ID INT FK</li>
+                <li>• Campaign_Title, Budget</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)]">
+              <div class="font-bold text-[#04e2b9] pb-2 border-b border-[rgba(231,241,255,0.14)]">5. Deliverables</div>
+              <ul class="mt-2 space-y-1 text-[#a6bddb]">
+                <li>🔑 <strong class="text-[#e7f1ff]">Deliverable_ID</strong> INT PK</li>
+                <li>🔗 Campaign_ID INT FK</li>
+                <li>• Asset_Type, Due_Date</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-[#030c23] border border-[#ff9fbe]/40">
+              <div class="font-bold text-[#ff9fbe] pb-2 border-b border-[rgba(231,241,255,0.14)]">6. DeliverableAssignments</div>
+              <ul class="mt-2 space-y-1 text-[#a6bddb]">
+                <li>🔑🔗 <strong class="text-[#e7f1ff]">Deliverable_ID</strong> PK/FK</li>
+                <li>🔑🔗 <strong class="text-[#e7f1ff]">Emp_ID</strong> PK/FK</li>
+                <li>• Hours_Logged DECIMAL</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)] sm:col-span-2">
+              <div class="font-bold text-[#04e2b9] pb-2 border-b border-[rgba(231,241,255,0.14)]">7. Invoices (3NF Billing Table)</div>
+              <ul class="mt-2 space-y-1 text-[#a6bddb]">
+                <li>🔑 <strong class="text-[#e7f1ff]">Invoice_ID</strong> VARCHAR PK • 🔗 <strong class="text-[#e7f1ff]">Campaign_ID</strong> INT FK</li>
+                <li>• Base_Fee DECIMAL(10,2), Payment_Status ENUM('Paid','Pending','Overdue')</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: schema_and_demo.sql -->
+        <div id="panel-sql-ddl" class="hidden p-6 bg-[#030c23] text-[#e7f1ff] font-mono text-xs overflow-x-auto">
+          <div class="flex items-center justify-between mb-3 text-[#a6bddb]">
+            <span>schema_and_demo.sql (Full DDL &amp; Seed Script for sme_cs105)</span>
+            <button onclick="copyTextFromId('code-sql-ddl')" class="px-3 py-1 rounded-lg bg-[#0b204a] hover:bg-[#04e2b9] hover:text-[#030c23] text-[#e7f1ff] font-semibold transition">Copy SQL</button>
+          </div>
+          <pre id="code-sql-ddl" class="code-pre leading-relaxed text-[#04e2b9] max-h-[420px] overflow-y-auto">CREATE DATABASE IF NOT EXISTS sme_cs105;
+USE sme_cs105;
+
+CREATE TABLE Departments (
+    Dept_ID INT AUTO_INCREMENT PRIMARY KEY,
+    Dept_Name VARCHAR(50) NOT NULL UNIQUE,
+    Cost_Center VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE Employees (
+    Emp_ID INT AUTO_INCREMENT PRIMARY KEY,
+    Dept_ID INT NOT NULL,
+    Manager_ID INT NULL,
+    Full_Name VARCHAR(100) NOT NULL,
+    Role_Title VARCHAR(60) NOT NULL,
+    FOREIGN KEY (Dept_ID) REFERENCES Departments(Dept_ID),
+    FOREIGN KEY (Manager_ID) REFERENCES Employees(Emp_ID)
+);
+
+CREATE TABLE Clients (
+    Client_ID INT AUTO_INCREMENT PRIMARY KEY,
+    Company_Name VARCHAR(100) NOT NULL,
+    Industry VARCHAR(50),
+    Contact_Email VARCHAR(100) UNIQUE
+);
+
+CREATE TABLE Campaigns (
+    Campaign_ID INT AUTO_INCREMENT PRIMARY KEY,
+    Client_ID INT NOT NULL,
+    Lead_Emp_ID INT NOT NULL,
+    Campaign_Title VARCHAR(120) NOT NULL,
+    Budget DECIMAL(12,2) CHECK (Budget &gt; 0),
+    FOREIGN KEY (Client_ID) REFERENCES Clients(Client_ID),
+    FOREIGN KEY (Lead_Emp_ID) REFERENCES Employees(Emp_ID)
+);</pre>
+        </div>
+      </div>
+
+      <!-- CS105 Project 2 & 3 Grid: Interactive RBAC Simulator + Backup & Recovery Planner -->
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- Interactive RBAC Security Simulator with GRANT/REVOKE Toggles -->
+        <div class="lg:col-span-7 rounded-2xl surface-card p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#ff9fbe]/15 text-[#ff9fbe] text-xs font-mono font-semibold">Access Control Lab • RBAC</span>
+              <h3 class="text-lg font-bold text-[#e7f1ff] mt-1">Interactive RBAC Database Security Simulator</h3>
+              <p class="text-xs text-[#a6bddb]">Select a role and click any cell to toggle live <code class="font-mono text-[#04e2b9]">GRANT</code> / <code class="font-mono text-[#ff9fbe]">REVOKE</code> privileges.</p>
+            </div>
+            <select id="rbac-role-select" onchange="renderRbacMatrix()" class="px-3 py-2 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] text-xs font-semibold focus:outline-none focus:border-[#04e2b9]">
+              <option value="admin">System Administrator</option>
+              <option value="account_mgr">Account Manager</option>
+              <option value="creative">Creative Specialist</option>
+              <option value="finance">Finance Officer</option>
+              <option value="sales_rep">sales_rep (Lab Role)</option>
+              <option value="inv_clerk">inv_clerk (Lab Role)</option>
+            </select>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-[rgba(231,241,255,0.14)]">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#0b204a] text-[#e7f1ff] font-mono font-semibold">
+                <tr>
+                  <th class="py-2.5 px-3">Table</th>
+                  <th class="py-2.5 px-3 text-center">SELECT</th>
+                  <th class="py-2.5 px-3 text-center">INSERT</th>
+                  <th class="py-2.5 px-3 text-center">UPDATE</th>
+                  <th class="py-2.5 px-3 text-center">DELETE</th>
+                </tr>
+              </thead>
+              <tbody id="rbac-table-body" class="divide-y divide-[rgba(231,241,255,0.1)] bg-[#030c23] font-mono">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-mono text-[#a6bddb] mb-1.5">Generated MariaDB / MySQL Privilege Statement:</div>
+            <pre id="rbac-sql-output" class="p-3.5 rounded-xl bg-[#030c23] text-[#04e2b9] font-mono text-xs leading-relaxed overflow-x-auto border border-[rgba(231,241,255,0.14)]"></pre>
+          </div>
+        </div>
+
+        <!-- Module 11: Backup, Recovery (RPO/RTO) & ERD Mapping Reference -->
+        <div class="lg:col-span-5 rounded-2xl surface-card p-6 flex flex-col justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-[#04e2b9]/15 text-[#04e2b9] text-xs font-mono font-semibold">Module 11 • Disaster Recovery</span>
+            <h3 class="text-lg font-bold text-[#e7f1ff] mt-1.5">RPO / RTO Calculator &amp; Backup Strategy</h3>
+            <p class="text-xs text-[#a6bddb] mt-0.5">Interactive Recovery Point &amp; Recovery Time trade-off analyzer from CS105 Module 11.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)] space-y-3">
+            <div>
+              <label class="text-xs font-semibold text-[#a6bddb] block mb-1">Select Agency Backup Tier:</label>
+              <select id="backup-tier-select" onchange="updateBackupTier()" class="w-full px-3 py-2 rounded-lg bg-[#071636] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] text-xs font-mono">
+                <option value="full">Weekly Full Backup Only (Sunday 02:00)</option>
+                <option value="diff" selected>Weekly Full + Daily Differential Backup</option>
+                <option value="pitr">Daily Full + Hourly Incremental + WAL (PITR)</option>
+              </select>
+            </div>
+            <div id="backup-tier-result" class="text-xs space-y-1.5 pt-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-[rgba(231,241,255,0.14)]">
+            <table class="w-full text-left text-[11px] font-mono">
+              <thead class="bg-[#0b204a] text-[#e7f1ff]">
+                <tr>
+                  <th class="py-2 px-2.5">Strategy</th>
+                  <th class="py-2 px-2.5">Storage</th>
+                  <th class="py-2 px-2.5">Restore Speed</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[rgba(231,241,255,0.1)] bg-[#030c23] text-[#a6bddb]">
+                <tr><td class="py-2 px-2.5 text-[#e7f1ff]">Full</td><td class="py-2 px-2.5 text-[#ff9fbe]">High</td><td class="py-2 px-2.5 text-[#04e2b9]">Fastest (1 file)</td></tr>
+                <tr><td class="py-2 px-2.5 text-[#e7f1ff]">Differential</td><td class="py-2 px-2.5">Moderate</td><td class="py-2 px-2.5 text-[#04e2b9]">Fast (Full + Last)</td></tr>
+                <tr><td class="py-2 px-2.5 text-[#e7f1ff]">Incremental</td><td class="py-2 px-2.5 text-[#04e2b9]">Lowest</td><td class="py-2 px-2.5 text-[#ff9fbe]">Slower (Chain)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: GITHUB PAGES DEPLOYMENT & REPOSITORY STRUCTURE           -->
+    <!-- =================================================================== -->
+    <section id="repo-guide" class="rounded-2xl surface-card p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[rgba(231,241,255,0.14)] pb-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#ff9fbe]">GitHub Pages Deployment</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#e7f1ff] mt-1">Publish This Interactive Portfolio on GitHub</h2>
+          <p class="text-xs sm:text-sm text-[#a6bddb] mt-1">Host <code class="font-mono text-[#04e2b9]">index.html</code> alongside your CS001, CS102, and CS105 coursework folders for free via GitHub Pages.</p>
+        </div>
+        <button onclick="copyTextFromId('git-deploy-cmds')" class="px-4 py-2 rounded-xl bg-[#04e2b9] hover:bg-[#04e2b9]/90 text-[#030c23] text-xs font-extrabold transition shrink-0">
+          Copy Git Commands
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 font-mono text-xs">
+        <div class="space-y-2">
+          <div class="text-[#a6bddb] font-sans font-semibold text-xs">1. Recommended Repository Structure</div>
+          <pre class="p-4 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)] text-[#e7f1ff] leading-relaxed overflow-x-auto">bsemc-cs-portfolio/
+├── index.html                  # &lt;-- This interactive portfolio page
+├── README.md                   # Course overview &amp; Drive video links
+├── .gitignore                  # Excludes *.mp4, *.class, *.exe, .DS_Store
+├── CS001-Intro-to-Computing/
+│   └── Dulagan_BeaKate_LabInventory.xlsx
+├── CS102-Computer-Programming-1/
+│   ├── PersonalBudgetTracker.java
+│   ├── Dulagan_RPG_Midterm.cpp
+│   └── Dulagan_RockPaperScissors.cpp
+└── CS105-Information-Management/
+    └── schema_and_demo.sql</pre>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-[#a6bddb] font-sans font-semibold text-xs">2. Push &amp; Activate GitHub Pages</div>
+          <pre id="git-deploy-cmds" class="p-4 rounded-xl bg-[#030c23] border border-[rgba(231,241,255,0.14)] text-[#04e2b9] leading-relaxed overflow-x-auto">git init
+git add .
+git commit -m "Deploy ParaVen interactive CS portfolio"
+git branch -M main
+git remote add origin https://github.com/&lt;your-username&gt;/bsemc-cs-portfolio.git
+git push -u origin main
+
+# On GitHub.com:
+# Settings -&gt; Pages -&gt; Source: "Deploy from a branch"
+# Branch: "main" / "/ (root)" -&gt; Save</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[rgba(231,241,255,0.14)] bg-[#030c23] py-8 text-center text-xs text-[#a6bddb]">
+    <p><strong class="text-[#e7f1ff]">ParaVen <span class="text-[#04e2b9]">//</span> Bea Kate D. Dulagan</strong> — BS Entertainment and Multimedia Computing (Gamification &amp; Design)</p>
+    <p class="mt-1">CIIT College of Arts and Technology • CS001, CS102 &amp; CS105 Coursework Output Portfolio</p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT ENGINE                                         -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. TOAST & CLIPBOARD HELPER
+    // -----------------------------------------------------------------------
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function copyTextFromId(elementId) {
+      const text = document.getElementById(elementId).innerText;
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Copied to clipboard!');
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. COURSE FILTER TABS & CARD VIEW SWITCHER
+    // -----------------------------------------------------------------------
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => {
+          b.className = 'filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#071636] text-[#e7f1ff] border border-[rgba(231,241,255,0.14)] hover:border-[#04e2b9] transition';
+        });
+        btn.className = 'filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#04e2b9] text-[#030c23] shadow-sm transition';
+
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.course-section').forEach(sec => {
+          if (filter === 'all' || sec.dataset.course === filter) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    function switchTab(prefix, activeTab) {
+      const panels = {
+        inv: ['output', 'formulas'],
+        bmi: ['output', 'code'],
+        pbt: ['output', 'code'],
+        rpg: ['output', 'code'],
+        rps: ['output', 'code'],
+        sql: ['output', 'erd', 'ddl']
+      };
+      (panels[prefix] || []).forEach(tab => {
+        const panel = document.getElementById(`panel-${prefix}-${tab}`);
+        const btn = document.getElementById(`btn-${prefix}-${tab}`);
+        if (!panel || !btn) return;
+        if (tab === activeTab) {
+          panel.classList.remove('hidden');
+          btn.className = btn.className
+            .replace('bg-[#0b204a] text-[#e7f1ff] border border-[rgba(231,241,255,0.14)]', '')
+            .replace('font-semibold', 'font-bold') + ' bg-[#04e2b9] text-[#030c23]';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = btn.className
+            .replace('bg-[#04e2b9] text-[#030c23]', '')
+            .replace('font-bold', 'font-semibold') + ' bg-[#0b204a] text-[#e7f1ff] border border-[rgba(231,241,255,0.14)]';
+        }
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. CS001: LAB INVENTORY WORKBOOK & BMI FLOWCHART
+    // -----------------------------------------------------------------------
+    const labInventory = [
+      { id: 'EQ001', name: 'Desktop Computer', category: 'Computing', qty: 25, cost: 25000 },
+      { id: 'EQ002', name: 'Monitor', category: 'Computing', qty: 25, cost: 6000 },
+      { id: 'EQ003', name: 'Keyboard', category: 'Peripheral', qty: 30, cost: 500 },
+      { id: 'EQ004', name: 'Mouse', category: 'Peripheral', qty: 30, cost: 350 },
+      { id: 'EQ005', name: 'Projector', category: 'AV Equipment', qty: 2, cost: 25000 },
+      { id: 'EQ006', name: 'Printer', category: 'Power & Office', qty: 3, cost: 8000 },
+      { id: 'EQ007', name: 'Mouse Pad', category: 'Peripheral', qty: 5, cost: 200 },
+      { id: 'EQ008', name: 'Speaker', category: 'AV Equipment', qty: 15, cost: 300 },
+      { id: 'EQ009', name: 'Extension Cord', category: 'Power & Office', qty: 4, cost: 120 },
+      { id: 'EQ010', name: 'Webcam', category: 'AV Equipment', qty: 20, cost: 1500 }
+    ];
+
+    function formatPHP(val) {
+      return '₱' + val.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderInventoryTable() {
+      const q = document.getElementById('inv-search').value.toLowerCase();
+      const catFilter = document.getElementById('inv-category-filter').value;
+      const statusFilter = document.getElementById('inv-status-filter').value;
+      const tbody = document.getElementById('inv-table-body');
+      tbody.innerHTML = '';
+
+      labInventory.forEach(item => {
+        const status = item.qty <= 5 ? 'Low Stock' : 'In Stock';
+        if (catFilter !== 'ALL' && item.category !== catFilter) return;
+        if (statusFilter !== 'ALL' && status !== statusFilter) return;
+        if (q && !item.id.toLowerCase().includes(q) && !item.name.toLowerCase().includes(q) && !item.category.toLowerCase().includes(q)) return;
+
+        const badgeClass = status === 'Low Stock'
+          ? 'bg-[#ff9fbe]/15 text-[#ff9fbe] border border-[#ff9fbe]/40'
+          : 'bg-[#04e2b9]/15 text-[#04e2b9] border border-[#04e2b9]/40';
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-[#0b204a]/70 transition">
+            <td class="py-2 px-3 font-bold text-[#04e2b9]">${item.id}</td>
+            <td class="py-2 px-3 font-sans font-semibold text-[#e7f1ff]">${item.name}</td>
+            <td class="py-2 px-3 font-sans text-[#a6bddb]">${item.category}</td>
+            <td class="py-2 px-3 text-right text-[#e7f1ff]">${item.qty}</td>
+            <td class="py-2 px-3 text-right text-[#a6bddb]">${formatPHP(item.cost)}</td>
+            <td class="py-2 px-3 text-right font-bold text-[#e7f1ff]">${formatPHP(item.qty * item.cost)}</td>
+            <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-md font-sans text-[11px] font-bold ${badgeClass}">${status}</span></td>
+          </tr>
+        `;
+      });
+    }
+
+    function updateInventoryLookup() {
+      const selectedId = document.getElementById('inv-lookup-select').value;
+      const item = labInventory.find(i => i.id === selectedId);
+      const isLow = item.qty <= 5;
+      const statusText = isLow ? 'Low Stock (Reorder Required)' : 'In Stock (Optimal)';
+      document.getElementById('inv-lookup-result').innerHTML = `
+        <div class="flex justify-between"><span class="text-[#a6bddb]">Equipment:</span><strong class="text-[#e7f1ff]">${item.name} (${item.id})</strong></div>
+        <div class="flex justify-between"><span class="text-[#a6bddb]">Category:</span><strong class="text-[#e7f1ff]">${item.category}</strong></div>
+        <div class="flex justify-between"><span class="text-[#a6bddb]">Quantity:</span><strong class="font-mono text-[#e7f1ff]">${item.qty} units</strong></div>
+        <div class="flex justify-between"><span class="text-[#a6bddb]">Unit Cost:</span><strong class="font-mono text-[#e7f1ff]">${formatPHP(item.cost)}</strong></div>
+        <div class="flex justify-between"><span class="text-[#a6bddb]">Total Valuation:</span><strong class="font-mono text-[#04e2b9]">${formatPHP(item.qty * item.cost)}</strong></div>
+        <div class="flex justify-between"><span class="text-[#a6bddb]">Condition:</span><strong class="${isLow ? 'text-[#ff9fbe]' : 'text-[#04e2b9]'}">${statusText}</strong></div>
+      `;
+    }
+
+    document.getElementById('inv-search').addEventListener('input', renderInventoryTable);
+    document.getElementById('inv-category-filter').addEventListener('change', renderInventoryTable);
+    document.getElementById('inv-status-filter').addEventListener('change', renderInventoryTable);
+    document.getElementById('inv-lookup-select').addEventListener('change', updateInventoryLookup);
+    renderInventoryTable();
+    updateInventoryLookup();
+
+    // BMI Flowchart & Pseudocode Highlighter
+    function updateBmiFlowchart() {
+      const w = parseFloat(document.getElementById('bmi-weight').value);
+      const h = parseFloat(document.getElementById('bmi-height').value);
+      document.getElementById('bmi-weight-val').textContent = `${w} kg`;
+      document.getElementById('bmi-height-val').textContent = `${h.toFixed(2)} m`;
+
+      const bmi = w / (h * h);
+      document.getElementById('bmi-result-num').textContent = bmi.toFixed(2);
+
+      ['flow-under', 'flow-normal', 'flow-over', 'flow-obese'].forEach(id => {
+        document.getElementById(id).className = 'p-2.5 rounded-xl border border-[rgba(231,241,255,0.14)] bg-[#030c23] transition';
+      });
+
+      const badge = document.getElementById('bmi-result-badge');
+      let activeId = 'flow-normal';
+      let label = 'Normal Weight';
+      let isMint = true;
+
+      if (bmi < 18.5) {
+        activeId = 'flow-under';
+        label = 'Underweight (< 18.5)';
+        isMint = false;
+      } else if (bmi <= 24.9) {
+        activeId = 'flow-normal';
+        label = 'Normal Weight (18.5 – 24.9)';
+        isMint = true;
+      } else if (bmi <= 29.9) {
+        activeId = 'flow-over';
+        label = 'Overweight (25.0 – 29.9)';
+        isMint = false;
+      } else {
+        activeId = 'flow-obese';
+        label = 'Obese (> 29.9)';
+        isMint = false;
+      }
+
+      const activeClass = isMint
+        ? 'p-2.5 rounded-xl border-2 border-[#04e2b9] bg-[#04e2b9]/15 text-[#e7f1ff] transition'
+        : 'p-2.5 rounded-xl border-2 border-[#ff9fbe] bg-[#ff9fbe]/15 text-[#e7f1ff] transition';
+      document.getElementById(activeId).className = activeClass;
+
+      badge.className = isMint
+        ? 'text-center py-2 px-3 rounded-lg bg-[#04e2b9]/15 border border-[#04e2b9]/40 text-[#04e2b9] text-xs font-mono font-bold'
+        : 'text-center py-2 px-3 rounded-lg bg-[#ff9fbe]/15 border border-[#ff9fbe]/40 text-[#ff9fbe] text-xs font-mono font-bold';
+      badge.textContent = label;
+    }
+    document.getElementById('bmi-weight').addEventListener('input', updateBmiFlowchart);
+    document.getElementById('bmi-height').addEventListener('input', updateBmiFlowchart);
+    updateBmiFlowchart();
+
+    // -----------------------------------------------------------------------
+    // 4. CS102: PERSONAL BUDGET TRACKER (FULL 8-ACTION JAVA CONSOLE REPLICA)
+    // -----------------------------------------------------------------------
+    const defaultCategories = ['Food', 'Transport', 'Bills & Utilities', 'School / Supplies', 'Entertainment'];
+    const sampleExpenses = [
+      { cat: 'Food', period: 'WEEKLY', day: 2, note: 'Groceries & meal prep', amount: 850.00 },
+      { cat: 'Transport', period: 'WEEKLY', day: 4, note: 'MRT & jeepney commute pass', amount: 320.00 },
+      { cat: 'Bills & Utilities', period: 'MONTHLY', day: 10, note: 'Fiber internet & electricity share', amount: 1650.00 },
+      { cat: 'School / Supplies', period: 'WEEKLY', day: 15, note: 'Sketchpad & printing plates', amount: 480.00 },
+      { cat: 'Entertainment', period: 'MONTHLY', day: 24, note: 'Indie game bundle & snacks', amount: 550.00 },
+      { cat: 'Food', period: 'WEEKLY', day: 26, note: 'Group study dinner', amount: 420.00 }
+    ];
+    let pbtExpenses = JSON.parse(JSON.stringify(sampleExpenses));
+
+    function pbtRunMenu(option) {
+      const term = document.getElementById('pbt-terminal');
+      let out = '';
+
+      if (option === 2) {
+        out += '==============================================================\n';
+        out += '            ACTION 2: ALL EXPENSES & CATEGORY SUBTOTALS\n';
+        out += '==============================================================\n';
+        if (pbtExpenses.length === 0) {
+          out += 'No expenses recorded. Use Action 1 to add or Action 7 to load sample data.\n';
+        } else {
+          out += 'ID  | Category          | Period  | Day | Amount     | Note\n';
+          out += '----+-------------------+---------+-----+------------+-------------------\n';
+          pbtExpenses.forEach((e, idx) => {
+            out += `${String(idx + 1).padEnd(3)} | ${e.cat.padEnd(17)} | ${e.period.padEnd(7)} | ${String(e.day).padStart(3)} | PHP ${e.amount.toFixed(2).padStart(6)} | ${e.note}\n`;
+          });
+          out += '\n--- CATEGORY SUBTOTALS ---\n';
+          let grand = 0;
+          defaultCategories.forEach(c => {
+            const sum = pbtExpenses.filter(e => e.cat === c).reduce((a, b) => a + b.amount, 0);
+            grand += sum;
+            out += `  • ${c.padEnd(18)}: PHP ${sum.toFixed(2)}\n`;
+          });
+          out += `\nGRAND TOTAL (${pbtExpenses.length} items): PHP ${grand.toFixed(2)}\n`;
+        }
+      } else if (option === 3) {
+        const wk = parseInt(document.getElementById('pbt-week-select').value, 10);
+        const ranges = { 1: [1, 7], 2: [8, 14], 3: [15, 21], 4: [22, 31] };
+        const [minD, maxD] = ranges[wk];
+        const filtered = pbtExpenses.filter(e => e.day >= minD && e.day <= maxD);
+        const sum = filtered.reduce((a, b) => a + b.amount, 0);
+        out += `=== ACTION 3: WEEKLY EXPENSE TOTAL — WEEK ${wk} (Days ${minD}–${maxD}) ===\n\n`;
+        if (filtered.length === 0) {
+          out += 'No expenses recorded within this day range.\n';
+        } else {
+          filtered.forEach(e => {
+            out += `[Day ${String(e.day).padStart(2, '0')}] ${e.cat.padEnd(17)} | PHP ${e.amount.toFixed(2).padStart(7)} | ${e.note}\n`;
+          });
+        }
+        out += `\nWeek ${wk} Matching Records : ${filtered.length}\n`;
+        out += `Week ${wk} Total Spend      : PHP ${sum.toFixed(2)}\n`;
+      } else if (option === 4) {
+        const sum = pbtExpenses.reduce((a, b) => a + b.amount, 0);
+        const avg = pbtExpenses.length ? sum / pbtExpenses.length : 0;
+        out += '=== ACTION 4: MONTHLY TOTAL & AVERAGE ===\n\n';
+        out += `Total Recorded Transactions : ${pbtExpenses.length}\n`;
+        out += `Total Monthly Expenditure   : PHP ${sum.toFixed(2)}\n`;
+        out += `Average Expense per Entry   : PHP ${avg.toFixed(2)}\n`;
+      } else if (option === 5) {
+        const grand = pbtExpenses.reduce((a, b) => a + b.amount, 0);
+        out += '=== ACTION 5: TEXT-BASED EXPENSE CHART (1 # = ~5%) ===\n\n';
+        defaultCategories.forEach(c => {
+          const sum = pbtExpenses.filter(e => e.cat === c).reduce((a, b) => a + b.amount, 0);
+          const pct = grand > 0 ? (sum / grand) * 100 : 0;
+          const hashes = Math.round(pct / 5);
+          const bar = '#'.repeat(hashes);
+          out += `${c.padEnd(18)} | ${bar.padEnd(20)} ${pct.toFixed(1).padStart(5)}% (PHP ${sum.toFixed(2)})\n`;
+        });
+        out += `\nGrand Total: PHP ${grand.toFixed(2)}\n`;
+      } else if (option === 6) {
+        out += '// Generated CSV File Stream (budget_data.csv)\n';
+        out += generateBudgetCsvText();
+      } else if (option === 7) {
+        pbtExpenses = JSON.parse(JSON.stringify(sampleExpenses));
+        out += '[Action 7] Loaded 6 sample expenses from budget_data.csv.\n\n';
+        term.textContent = out;
+        pbtRunMenu(5);
+        showToast('Loaded sample dataset!');
+        return;
+      } else if (option === 8) {
+        pbtExpenses = [];
+        out += '[Action 8] Cleared all recorded expenses in memory (expenseCount = 0).\n';
+        out += 'Use Action 1 to add new entries or Action 7 to reload sample data.\n';
+        showToast('Cleared all budget records.');
+      }
+
+      term.textContent = out;
+    }
+
+    function generateBudgetCsvText() {
+      let csv = 'CATEGORIES\n' + defaultCategories.join('\n') + '\nEXPENSES\n';
+      pbtExpenses.forEach(e => {
+        csv += `${e.cat},${e.period},${e.day},${e.note.replace(/,/g, ';')},${e.amount.toFixed(2)}\n`;
+      });
+      return csv;
+    }
+
+    function downloadBudgetCsv() {
+      const blob = new Blob([generateBudgetCsvText()], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'budget_data.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      pbtRunMenu(6);
+      showToast('Downloaded real budget_data.csv!');
+    }
+
+    document.getElementById('pbt-add-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const cat = document.getElementById('pbt-cat').value;
+      const period = document.getElementById('pbt-period').value;
+      const day = parseInt(document.getElementById('pbt-day').value, 10);
+      const amount = parseFloat(document.getElementById('pbt-amount').value);
+      const note = document.getElementById('pbt-note').value.trim();
+
+      if (day < 1 || day > 31 || isNaN(amount) || amount <= 0) {
+        showToast('Validation Error: Day must be 1–31 and Amount > 0.');
+        return;
+      }
+
+      pbtExpenses.push({ cat, period, day, note, amount });
+      document.getElementById('pbt-terminal').textContent =
+        `[Action 1 Executed] Expense validated & added to arrays!\n` +
+        `  Category : ${cat}\n` +
+        `  Period   : ${period} (Day ${day})\n` +
+        `  Amount   : PHP ${amount.toFixed(2)}\n` +
+        `  Note     : ${note}\n\n` +
+        `Click "5. ASCII Bar Chart (#)" or "2. All & Subtotals" to view updated totals.`;
+      showToast('Added expense to Java simulator!');
+    });
+
+    pbtRunMenu(5);
+
+    // -----------------------------------------------------------------------
+    // 5. CS102: RPG BATTLE ENCOUNTER & ROCK PAPER SCISSORS (C++)
+    // -----------------------------------------------------------------------
+    const rpgMonsters = [
+      { id: 1, name: 'Giant Bat', type: 'Flying', hp: 30, swordEvade: 70, fireEvade: 20 },
+      { id: 2, name: 'Wild Wolf', type: 'Land', hp: 30, swordEvade: 20, fireEvade: 70 },
+      { id: 3, name: 'Goblin', type: 'Land', hp: 30, swordEvade: 20, fireEvade: 70 }
+    ];
+    let currentMonster = rpgMonsters[0];
+
+    function toggleCustomRollInput() {
+      const mode = document.getElementById('rpg-roll-mode').value;
+      const input = document.getElementById('rpg-custom-roll');
+      if (mode === 'custom') input.classList.remove('hidden');
+      else input.classList.add('hidden');
+    }
+
+    function rpgUpdateMonsterFromSelect() {
+      const idx = parseInt(document.getElementById('rpg-monster-select').value, 10);
+      currentMonster = rpgMonsters[idx];
+      document.getElementById('rpg-terminal').textContent =
+        `Encountered Monster #${currentMonster.id}: ${currentMonster.name} (${currentMonster.type} | ${currentMonster.hp} HP)\n` +
+        `Evasion Rates -> Sword Attack: ${currentMonster.swordEvade}% | Fireball: ${currentMonster.fireEvade}%\n` +
+        `Select Action 1 (Sword), 2 (Fireball), or 3 (Run Away)...`;
+    }
+
+    function rpgTakeTurn(action) {
+      const mode = document.getElementById('rpg-roll-mode').value;
+      let roll = Math.floor(Math.random() * 100) + 1;
+      if (mode === 'custom') {
+        roll = Math.min(100, Math.max(1, parseInt(document.getElementById('rpg-custom-roll').value, 10) || 50));
+      }
+
+      let log = `> Monster: ${currentMonster.name} (${currentMonster.type}) | Action: [${action}] | evadeRoll: ${roll}/100\n`;
+
+      if (action === 3) {
+        log += `You chose to Run Away and escaped safely from the ${currentMonster.name}!\n[Test Case Verified: Escape Branch]`;
+      } else if (action === 1) {
+        log += `Executing Sword Attack (20 DMG) against ${currentMonster.name} (${currentMonster.swordEvade}% evade threshold)...\n`;
+        if (roll <= currentMonster.swordEvade) {
+          log += `EVADED! (${roll} <= ${currentMonster.swordEvade}) The ${currentMonster.name} dodged your sword!\nMonster HP: ${currentMonster.hp}/30`;
+        } else {
+          log += `DIRECT HIT! (${roll} > ${currentMonster.swordEvade}) Dealt 20 damage!\n${currentMonster.name} HP: 30 -> 10 HP`;
+        }
+      } else if (action === 2) {
+        log += `Casting Fireball (30 DMG) against ${currentMonster.name} (${currentMonster.fireEvade}% evade threshold)...\n`;
+        if (roll <= currentMonster.fireEvade) {
+          log += `EVADED! (${roll} <= ${currentMonster.fireEvade}) The ${currentMonster.name} evaded the fireball!\nMonster HP: ${currentMonster.hp}/30`;
+        } else {
+          log += `CRITICAL HIT! (${roll} > ${currentMonster.fireEvade}) Dealt 30 damage!\n${currentMonster.name} HP: 30 -> 0 HP (DEFEATED!)`;
+        }
+      }
+      document.getElementById('rpg-terminal').textContent = log;
+    }
+    rpgUpdateMonsterFromSelect();
+
+    // Rock, Paper, Scissors with Scoreboard
+    let rpsScore = { wins: 0, draws: 0, losses: 0 };
+    function playRps(playerChoice) {
+      const choices = ['Rock', 'Paper', 'Scissors'];
+      const cpuChoice = choices[Math.floor(Math.random() * 3)];
+      let outcome = '';
+      if (playerChoice === cpuChoice) {
+        rpsScore.draws++;
+        outcome = "RESULT: It's a DRAW!";
+      } else if (
+        (playerChoice === 'Rock' && cpuChoice === 'Scissors') ||
+        (playerChoice === 'Paper' && cpuChoice === 'Rock') ||
+        (playerChoice === 'Scissors' && cpuChoice === 'Paper')
+      ) {
+        rpsScore.wins++;
+        outcome = 'RESULT: YOU WIN!';
+      } else {
+        rpsScore.losses++;
+        outcome = 'RESULT: COMPUTER WINS!';
+      }
+      document.getElementById('rps-wins').textContent = rpsScore.wins;
+      document.getElementById('rps-draws').textContent = rpsScore.draws;
+      document.getElementById('rps-losses').textContent = rpsScore.losses;
+      document.getElementById('rps-terminal').textContent =
+        `playerChoice   = "${playerChoice}"\n` +
+        `computerChoice = "${cpuChoice}"\n` +
+        `${outcome}`;
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. CS105: LIVE IN-MEMORY SQL RUNNER, RBAC MATRIX & BACKUP PLANNER
+    // -----------------------------------------------------------------------
+    const initialAgencyDb = {
+      campaigns: [
+        { id: 101, client: 'Kape Kultura Roasters', title: 'Q4 Holiday Video & Social Push', lead: 'Bea Kate Dulagan', dept: 'Creative & Gamification', asset: '4K Commercial Reel', budget: 185000 },
+        { id: 102, client: 'Lumina Skincare PH', title: 'Creator Seeding & Brand Launch', lead: 'Marco Reyes', dept: 'Client Strategy & Accounts', asset: 'Interactive Landing Page', budget: 140000 },
+        { id: 103, client: 'MetroByte Esports', title: 'Valorant Collegiate Cup Promo', lead: 'Bea Kate Dulagan', dept: 'Creative & Gamification', asset: 'Motion Graphics Pack', budget: 95000 },
+        { id: 104, client: 'Solstice Bookstore', title: 'Read Local Digital Campaign', lead: 'Clarissa Tan', dept: 'Creative & Gamification', asset: 'Carousel Ad Suite', budget: 60000 }
+      ],
+      invoices: [
+        { inv: 'INV-2026-01', campaign: 'Q4 Holiday Video & Social Push', base: 185000, status: 'Paid' },
+        { inv: 'INV-2026-02', campaign: 'Creator Seeding & Brand Launch', base: 140000, status: 'Paid' },
+        { inv: 'INV-2026-03', campaign: 'Valorant Collegiate Cup Promo', base: 95000, status: 'Pending' },
+        { inv: 'INV-2026-04', campaign: 'Read Local Digital Campaign', base: 60000, status: 'Overdue' }
+      ]
+    };
+    let agencyDb = JSON.parse(JSON.stringify(initialAgencyDb));
+
+    const sqlPresets = {
+      campaigns: `SELECT c.Campaign_ID, cl.Company_Name AS Client, c.Campaign_Title,\n       e.Full_Name AS Campaign_Lead, d.Asset_Type, c.Budget\nFROM Campaigns c\nINNER JOIN Clients cl ON c.Client_ID = cl.Client_ID\nINNER JOIN Employees e ON c.Lead_Emp_ID = e.Emp_ID\nINNER JOIN Deliverables d ON c.Campaign_ID = d.Campaign_ID\nORDER BY c.Budget DESC;`,
+      having: `SELECT dept.Dept_Name, COUNT(c.Campaign_ID) AS Active_Campaigns,\n       SUM(c.Budget) AS Total_Department_Budget\nFROM Departments dept\nINNER JOIN Employees e ON dept.Dept_ID = e.Dept_ID\nINNER JOIN Campaigns c ON e.Emp_ID = c.Lead_Emp_ID\nGROUP BY dept.Dept_Name\nHAVING SUM(c.Budget) >= 100000;`,
+      subquery: `SELECT Campaign_ID, Campaign_Title, Budget\nFROM Campaigns\nWHERE Budget > (SELECT AVG(Budget) FROM Campaigns);`,
+      invoices: `SELECT Invoice_ID, Campaign_Title, Base_Fee,\n       ROUND(Base_Fee * 0.12, 2) AS VAT_12_Pct,\n       ROUND(Base_Fee * 1.12, 2) AS Derived_Total_3NF,\n       Payment_Status\nFROM Invoices;`,
+      dml_insert: `INSERT INTO Campaigns (Campaign_ID, Client_ID, Lead_Emp_ID, Campaign_Title, Budget)\nVALUES (105, 5, 1, 'Neon Arcade Gamified Launch', 160000.00);`,
+      dml_update: `UPDATE Invoices\nSET Payment_Status = 'Paid'\nWHERE Invoice_ID = 'INV-2026-03';`
+    };
+
+    function renderSqlGrid(headers, rows) {
+      document.getElementById('sql-result-head').innerHTML =
+        '<tr>' + headers.map(h => `<th class="py-2.5 px-3">${h}</th>`).join('') + '</tr>';
+      document.getElementById('sql-result-body').innerHTML = rows.map(r =>
+        '<tr class="hover:bg-[#0b204a]/70">' +
+        r.map(c => `<td class="py-2 px-3">${c}</td>`).join('') +
+        '</tr>'
+      ).join('');
+      document.getElementById('sql-row-count').textContent = `${rows.length} row(s) returned (0.002 sec)`;
+    }
+
+    function runPresetSql(key) {
+      document.getElementById('sql-editor').value = sqlPresets[key];
+      executeCustomSqlBox();
+    }
+
+    function resetSqlDb() {
+      agencyDb = JSON.parse(JSON.stringify(initialAgencyDb));
+      runPresetSql('campaigns');
+      showToast('Reset sme_cs105 in-memory tables!');
+    }
+
+    function executeCustomSqlBox() {
+      const q = document.getElementById('sql-editor').value.trim();
+      const lower = q.toLowerCase();
+
+      if (lower.startsWith('insert into campaigns')) {
+        if (!agencyDb.campaigns.some(c => c.id === 105)) {
+          agencyDb.campaigns.push({
+            id: 105,
+            client: 'Neon Arcade Studios',
+            title: 'Neon Arcade Gamified Launch',
+            lead: 'Bea Kate Dulagan',
+            dept: 'Creative & Gamification',
+            asset: 'Interactive Web Mini-Game',
+            budget: 160000
+          });
+          agencyDb.invoices.push({
+            inv: 'INV-2026-05',
+            campaign: 'Neon Arcade Gamified Launch',
+            base: 160000,
+            status: 'Pending'
+          });
+          showToast('DML INSERT: Added Campaign #105!');
+        }
+        const sorted = [...agencyDb.campaigns].sort((a, b) => b.budget - a.budget);
+        renderSqlGrid(
+          ['Campaign_ID', 'Client', 'Campaign_Title', 'Campaign_Lead', 'Asset_Type', 'Budget'],
+          sorted.map(c => [c.id, c.client, c.title, c.lead, c.asset, formatPHP(c.budget)])
+        );
+      } else if (lower.startsWith('update invoices')) {
+        const inv = agencyDb.invoices.find(i => i.inv === 'INV-2026-03');
+        if (inv) inv.status = 'Paid';
+        showToast('DML UPDATE: INV-2026-03 set to Paid!');
+        renderSqlGrid(
+          ['Invoice_ID', 'Campaign_Title', 'Base_Fee', 'VAT_12_Pct', 'Derived_Total_3NF', 'Payment_Status'],
+          agencyDb.invoices.map(i => [
+            i.inv,
+            i.campaign,
+            formatPHP(i.base),
+            formatPHP(i.base * 0.12),
+            formatPHP(i.base * 1.12),
+            i.status
+          ])
+        );
+      } else if (lower.includes('having') || lower.includes('group by')) {
+        const groups = {};
+        agencyDb.campaigns.forEach(c => {
+          if (!groups[c.dept]) groups[c.dept] = { count: 0, sum: 0 };
+          groups[c.dept].count++;
+          groups[c.dept].sum += c.budget;
+        });
+        const rows = Object.entries(groups)
+          .filter(([, v]) => v.sum >= 100000)
+          .map(([dept, v]) => [dept, v.count, formatPHP(v.sum)]);
+        renderSqlGrid(['Dept_Name', 'Active_Campaigns', 'Total_Department_Budget'], rows);
+      } else if (lower.includes('avg(')) {
+        const avg = agencyDb.campaigns.reduce((a, b) => a + b.budget, 0) / agencyDb.campaigns.length;
+        const rows = agencyDb.campaigns
+          .filter(c => c.budget > avg)
+          .map(c => [c.id, c.title, formatPHP(c.budget)]);
+        renderSqlGrid(['Campaign_ID', 'Campaign_Title', `Budget (> AVG ${formatPHP(avg)})`], rows);
+      } else if (lower.includes('invoices')) {
+        renderSqlGrid(
+          ['Invoice_ID', 'Campaign_Title', 'Base_Fee', 'VAT_12_Pct', 'Derived_Total_3NF', 'Payment_Status'],
+          agencyDb.invoices.map(i => [
+            i.inv,
+            i.campaign,
+            formatPHP(i.base),
+            formatPHP(i.base * 0.12),
+            formatPHP(i.base * 1.12),
+            i.status
+          ])
+        );
+      } else {
+        const sorted = [...agencyDb.campaigns].sort((a, b) => b.budget - a.budget);
+        renderSqlGrid(
+          ['Campaign_ID', 'Client', 'Campaign_Title', 'Campaign_Lead', 'Asset_Type', 'Budget'],
+          sorted.map(c => [c.id, c.client, c.title, c.lead, c.asset, formatPHP(c.budget)])
+        );
+      }
+    }
+    runPresetSql('campaigns');
+
+    // Interactive RBAC Database Security Matrix with Clickable GRANT/REVOKE Toggles
+    const rbacState = {
+      admin: {
+        user: "'sys_admin'@'localhost'",
+        rows: [
+          { table: 'sme_cs105.Clients', perms: [true, true, true, true] },
+          { table: 'sme_cs105.Campaigns', perms: [true, true, true, true] },
+          { table: 'sme_cs105.Deliverables', perms: [true, true, true, true] },
+          { table: 'sme_cs105.Invoices', perms: [true, true, true, true] }
+        ]
+      },
+      account_mgr: {
+        user: "'account_mgr'@'localhost'",
+        rows: [
+          { table: 'sme_cs105.Clients', perms: [true, true, true, false] },
+          { table: 'sme_cs105.Campaigns', perms: [true, true, true, false] },
+          { table: 'sme_cs105.Deliverables', perms: [true, false, false, false] },
+          { table: 'sme_cs105.Invoices', perms: [true, false, false, false] }
+        ]
+      },
+      creative: {
+        user: "'creative_spec'@'localhost'",
+        rows: [
+          { table: 'sme_cs105.Clients', perms: [false, false, false, false] },
+          { table: 'sme_cs105.Campaigns', perms: [true, false, false, false] },
+          { table: 'sme_cs105.Deliverables', perms: [true, true, true, false] },
+          { table: 'sme_cs105.Invoices', perms: [false, false, false, false] }
+        ]
+      },
+      finance: {
+        user: "'finance_officer'@'localhost'",
+        rows: [
+          { table: 'sme_cs105.Clients', perms: [true, false, false, false] },
+          { table: 'sme_cs105.Campaigns', perms: [true, false, false, false] },
+          { table: 'sme_cs105.Deliverables', perms: [false, false, false, false] },
+          { table: 'sme_cs105.Invoices', perms: [true, true, true, false] }
+        ]
+      },
+      sales_rep: {
+        user: "'sales_rep'",
+        rows: [
+          { table: 'sales_db.customers', perms: [true, true, false, false] },
+          { table: 'sales_db.orders', perms: [true, true, false, false] },
+          { table: 'sales_db.inventory', perms: [true, false, false, false] }
+        ]
+      },
+      inv_clerk: {
+        user: "'inv_clerk'",
+        rows: [
+          { table: 'sales_db.customers', perms: [true, false, false, false] },
+          { table: 'sales_db.orders', perms: [true, false, false, false] },
+          { table: 'sales_db.inventory', perms: [true, true, true, false] }
+        ]
+      }
+    };
+
+    function toggleRbacPerm(roleKey, rowIdx, colIdx) {
+      rbacState[roleKey].rows[rowIdx].perms[colIdx] = !rbacState[roleKey].rows[rowIdx].perms[colIdx];
+      renderRbacMatrix();
+    }
+
+    function renderRbacMatrix() {
+      const roleKey = document.getElementById('rbac-role-select').value;
+      const roleObj = rbacState[roleKey];
+      const privNames = ['SELECT', 'INSERT', 'UPDATE', 'DELETE'];
+      const tbody = document.getElementById('rbac-table-body');
+      let sqlLines = [];
+
+      tbody.innerHTML = roleObj.rows.map((r, rIdx) => {
+        const granted = [];
+        const revoked = [];
+        const cells = r.perms.map((allowed, cIdx) => {
+          if (allowed) granted.push(privNames[cIdx]);
+          else revoked.push(privNames[cIdx]);
+          return allowed
+            ? `<td class="py-2 px-3 text-center"><button onclick="toggleRbacPerm('${roleKey}', ${rIdx}, ${cIdx})" class="px-2 py-0.5 rounded bg-[#04e2b9]/15 text-[#04e2b9] border border-[#04e2b9]/40 font-bold hover:opacity-80">✔ GRANT</button></td>`
+            : `<td class="py-2 px-3 text-center"><button onclick="toggleRbacPerm('${roleKey}', ${rIdx}, ${cIdx})" class="px-2 py-0.5 rounded bg-[#ff9fbe]/15 text-[#ff9fbe] border border-[#ff9fbe]/40 font-bold hover:opacity-80">✖ REVOKE</button></td>`;
+        }).join('');
+
+        if (granted.length > 0) sqlLines.push(`GRANT ${granted.join(', ')} ON ${r.table} TO ${roleObj.user};`);
+        if (revoked.length > 0) sqlLines.push(`REVOKE ${revoked.join(', ')} ON ${r.table} FROM ${roleObj.user};`);
+
+        return `<tr><td class="py-2 px-3 font-semibold text-[#e7f1ff]">${r.table}</td>${cells}</tr>`;
+      }).join('');
+
+      document.getElementById('rbac-sql-output').textContent = sqlLines.join('\n');
+    }
+    renderRbacMatrix();
+
+    // Module 11: RPO / RTO Backup Tier Analyzer
+    function updateBackupTier() {
+      const tier = document.getElementById('backup-tier-select').value;
+      const box = document.getElementById('backup-tier-result');
+      const profiles = {
+        full: {
+          rpo: 'Up to 7 Days Data Loss Risk',
+          rto: '~45 mins (Single Archive Restore)',
+          note: 'Suitable only for static archives; excessive data loss window for active agency client invoices.'
+        },
+        diff: {
+          rpo: '24 Hours Max Data Loss (Daily Snapshot)',
+          rto: '~60 mins (Sunday Full + Latest Differential)',
+          note: 'Recommended baseline for Pulse & Frame Digital daily billing and deliverable milestones.'
+        },
+        pitr: {
+          rpo: '< 5 Minutes (Write-Ahead Log / Binary Logs)',
+          rto: '~90 mins (Full + Incrementals + Binlog Replay)',
+          note: 'Point-In-Time Recovery (PITR) protects against accidental DELETE/DROP transactions.'
+        }
+      };
+      const p = profiles[tier];
+      box.innerHTML = `
+        <div class="flex justify-between"><span class="text-[#a6bddb]">Target RPO:</span><strong class="font-mono text-[#ff9fbe]">${p.rpo}</strong></div>
+        <div class="flex justify-between"><span class="text-[#a6bddb]">Target RTO:</span><strong class="font-mono text-[#04e2b9]">${p.rto}</strong></div>
+        <p class="text-[#a6bddb] pt-1 border-t border-[rgba(231,241,255,0.14)]">${p.note}</p>
+      `;
+    }
+    updateBackupTier();
+  </script>
+</body>
+</html>
