@@ -23,7 +23,6 @@
               950: '#030c23',
               900: '#071536',
               850: '#0b1e4a',
-              800: '#10285e',
             },
             mint: '#04e2b9',
             rosepop: '#ff9fbe',
@@ -81,6 +80,30 @@
       background-color: #071536;
       color: #e7f1ff;
     }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      header, footer, #deployModal, #toast, .no-print,
+      .project-card:not([data-course="CV"]) {
+        display: none !important;
+      }
+      #cv-section {
+        display: block !important;
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+      }
+      #cv-section * {
+        color: #0f172a !important;
+        background: transparent !important;
+        border-color: #cbd5e1 !important;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#04e2b9] selection:text-[#030c23]">
@@ -95,19 +118,21 @@
           <span class="hidden md:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#ff9fbe]/15 text-[#ff9fbe] border border-[#ff9fbe]/35">ParaVen</span>
         </div>
         <p class="text-xs sm:text-sm text-[#e7f1ff]/70 mt-0.5">
-          BS in Entertainment and Multimedia Computing (Gamification &amp; Design) • CIIT College of Arts and Technology • AY 2026–2027
+          BS in Entertainment and Multimedia Computing (Gamification &amp; Design) • CIIT College of Innovation and Integrated Technology • AY 2026–2027
         </p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+        <a href="#cv-section" onclick="filterCourse('CV')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-[#ff9fbe] text-[#030c23] hover:brightness-110 transition shadow-sm">
+          <span>View CV &amp; Certificates</span>
+        </a>
+        <a href="./Bea Kate D. Dulagan - CV.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[#071536] text-[#04e2b9] border border-[#04e2b9]/40 hover:bg-[#04e2b9]/15 transition">
+          <span>Open CV (PDF) ↗</span>
+        </a>
         <a href="https://drive.google.com/drive/u/0/folders/1txK3j1Ot1KpjOaAFFyWzXZ7quc2TC4yP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-[#04e2b9] text-[#030c23] hover:brightness-110 transition shadow-sm">
           <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.71 3.5L1.15 15l3.43 6 6.55-11.5L7.71 3.5zm1.72 0l6.56 11.5h6.86L16.29 3.5H9.43zm6.14 12.5H2.43l-1.28 2.25L4.57 21h14.86l3.42-5H15.57z"/></svg>
-          Open Google Drive Archive
+          Google Drive Archive
         </a>
-        <button onclick="toggleDeployModal(true)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[#071536] text-[#e7f1ff] border border-[#e7f1ff]/20 hover:border-[#ff9fbe]/60 hover:text-[#ff9fbe] transition">
-          <svg class="w-3.5 h-3.5 text-[#ff9fbe]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/></svg>
-          GitHub Pages
-        </button>
       </div>
     </div>
 
@@ -116,7 +141,10 @@
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Course Filter">
           <button onclick="filterCourse('ALL')" data-filter="ALL" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-[#04e2b9] text-[#030c23] shadow-sm transition">
-            All Courses
+            All
+          </button>
+          <button onclick="filterCourse('CV')" data-filter="CV" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#030c23]/80 text-[#ff9fbe] border border-[#ff9fbe]/35 hover:bg-[#ff9fbe]/15 transition">
+            CV &amp; Certificates
           </button>
           <button onclick="filterCourse('CS001')" data-filter="CS001" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#030c23]/80 text-[#e7f1ff]/80 border border-[#e7f1ff]/15 hover:border-[#ff9fbe]/50 hover:text-[#ff9fbe] transition">
             CS001 • Intro to Computing
@@ -129,7 +157,7 @@
           </button>
         </div>
         <div class="relative w-full sm:w-56">
-          <input id="searchInput" type="text" oninput="applySearch()" placeholder="Search Java, C++, SQL, BMI..." class="w-full pl-8 pr-3 py-1.5 text-xs bg-[#030c23] text-[#e7f1ff] placeholder-[#e7f1ff]/45 border border-[#e7f1ff]/20 rounded-lg focus:outline-none focus:border-[#04e2b9]" />
+          <input id="searchInput" type="text" oninput="applySearch()" placeholder="Search CV, Hibernate, Java, SQL..." class="w-full pl-8 pr-3 py-1.5 text-xs bg-[#030c23] text-[#e7f1ff] placeholder-[#e7f1ff]/45 border border-[#e7f1ff]/20 rounded-lg focus:outline-none focus:border-[#04e2b9]" />
           <svg class="w-3.5 h-3.5 text-[#04e2b9] absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
         </div>
       </div>
@@ -140,19 +168,23 @@
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
 
     <!-- Hero & Direct Google Drive Folders Banner -->
-    <section class="card-surface rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+    <section class="no-print card-surface rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-5">
       <div class="space-y-2.5">
         <div class="inline-flex items-center gap-2 text-xs font-bold text-[#04e2b9] uppercase tracking-wider">
           <span class="w-2 h-2 rounded-full bg-[#04e2b9] animate-pulse"></span>
-          Interactive Coursework Portfolio • Live Outputs &amp; Source Archives
+          Interactive Coursework Portfolio • Curriculum Vitae &amp; Live Outputs
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-[#e7f1ff]">Run &amp; Inspect Coursework Outputs in Real Time</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#e7f1ff]">Curriculum Vitae &amp; Executable Coursework Outputs</h2>
         <p class="text-sm text-[#e7f1ff]/75 max-w-2xl leading-relaxed">
-          Explore executable simulations of my <span class="text-[#ff9fbe] font-semibold">CS102 Java &amp; C++</span> programs, query my <span class="text-[#04e2b9] font-semibold">CS105 3NF relational database</span>, and inspect <span class="text-[#ff9fbe] font-semibold">CS001 computing tools</span>—or open the original submissions directly on Google Drive.
+          Review my <span class="text-[#ff9fbe] font-semibold">Curriculum Vitae &amp; Simplilearn SkillUP Certifications</span>, run live browser simulations of my <span class="text-[#04e2b9] font-semibold">CS102 Java &amp; C++</span> programs, query my <span class="text-[#ff9fbe] font-semibold">CS105 3NF database</span>, and inspect <span class="text-[#04e2b9] font-semibold">CS001 computing tools</span>.
         </p>
 
-        <!-- Direct Course Folder Pills -->
+        <!-- Direct Course Folder & CV Links -->
         <div class="flex flex-wrap items-center gap-2 pt-1">
+          <a href="./Bea Kate D. Dulagan - CV.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#04e2b9]/15 text-[#04e2b9] border border-[#04e2b9]/40 hover:bg-[#04e2b9]/25 transition">
+            <span>📄 Open CV (PDF)</span>
+            <span class="opacity-75">↗</span>
+          </a>
           <a href="https://drive.google.com/drive/folders/17rs51h4f9t-sKl-tqVJ2YexZ1nV13Qco" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#ff9fbe]/12 text-[#ff9fbe] border border-[#ff9fbe]/35 hover:bg-[#ff9fbe]/20 transition">
             <span>📁 CS001 Folder</span>
             <span class="opacity-75">↗</span>
@@ -169,6 +201,10 @@
       </div>
 
       <div class="grid grid-cols-3 gap-2.5 shrink-0 text-center">
+        <div class="bg-[#030c23]/90 border border-[#ff9fbe]/30 rounded-xl px-3.5 py-3">
+          <div class="text-base sm:text-lg font-extrabold text-[#ff9fbe]">3 Certs</div>
+          <div class="text-[11px] text-[#e7f1ff]/65 mt-0.5">SkillUP 2026</div>
+        </div>
         <div class="bg-[#030c23]/90 border border-[#04e2b9]/30 rounded-xl px-3.5 py-3">
           <div class="text-base sm:text-lg font-extrabold text-[#04e2b9]">Java &amp; C++</div>
           <div class="text-[11px] text-[#e7f1ff]/65 mt-0.5">CS102 Apps</div>
@@ -177,9 +213,215 @@
           <div class="text-base sm:text-lg font-extrabold text-[#ff9fbe]">7 Tables</div>
           <div class="text-[11px] text-[#e7f1ff]/65 mt-0.5">CS105 3NF DB</div>
         </div>
-        <div class="bg-[#030c23]/90 border border-[#04e2b9]/30 rounded-xl px-3.5 py-3">
-          <div class="text-base sm:text-lg font-extrabold text-[#04e2b9]">159 Units</div>
-          <div class="text-[11px] text-[#e7f1ff]/65 mt-0.5">CS001 Lab</div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CURRICULUM VITAE & CERTIFICATIONS SECTION                           -->
+    <!-- =================================================================== -->
+    <section id="cv-section" data-course="CV" data-keywords="cv curriculum vitae resume certificates simplilearn skillup java hibernate basics design thinking canva cisco netacad ciit university of the cordilleras mechatronics paraven" class="project-card card-surface rounded-2xl shadow-lg overflow-hidden transition">
+      <!-- CV Top Header -->
+      <div class="p-5 sm:p-6 border-b border-[#e7f1ff]/10 flex flex-col md:flex-row md:items-start justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#ff9fbe]/15 text-[#ff9fbe] border border-[#ff9fbe]/35">Curriculum Vitae</span>
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-[#04e2b9]/15 text-[#04e2b9] border border-[#04e2b9]/30">Brand: ParaVen</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-[#e7f1ff]">BEA KATE D. DULAGAN</h3>
+          <p class="text-xs sm:text-sm font-semibold text-[#04e2b9]">
+            Gamification &amp; Design | BS Entertainment and Multimedia Computing (Gamification &amp; Design)
+          </p>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#e7f1ff]/75 pt-0.5">
+            <span>📍 Quezon City, Metro Manila, Philippines</span>
+            <span>•</span>
+            <a href="mailto:beakate555@gmail.com" class="text-[#ff9fbe] hover:underline font-mono">beakate555@gmail.com</a>
+            <span>•</span>
+            <a href="https://drive.google.com/drive/u/0/folders/1txK3j1Ot1KpjOaAFFyWzXZ7quc2TC4yP" target="_blank" rel="noopener noreferrer" class="text-[#04e2b9] hover:underline">Academic Coursework Repository ↗</a>
+          </div>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-2 self-start shrink-0">
+          <a href="./Bea Kate D. Dulagan - CV.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg text-xs font-bold bg-[#04e2b9] text-[#030c23] hover:brightness-110 transition shadow-sm">
+            Open CV (PDF) ↗
+          </a>
+          <a href="./Bea Kate D. Dulagan - CV.pdf" download="Bea Kate D. Dulagan - CV.pdf" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[#030c23] text-[#04e2b9] border border-[#04e2b9]/40 hover:bg-[#04e2b9]/15 transition">
+            ↓ Download PDF
+          </a>
+          <button onclick="window.print()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-[#030c23] text-[#ff9fbe] border border-[#ff9fbe]/40 hover:bg-[#ff9fbe]/15 transition">
+            🖨 Print / Save CV as PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-6">
+        <!-- Professional Summary -->
+        <div class="bg-[#030c23]/75 rounded-xl border border-[#e7f1ff]/12 p-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#ff9fbe] mb-1.5">Professional Summary</h4>
+          <p class="text-xs sm:text-sm text-[#e7f1ff]/85 leading-relaxed">
+            Detail-oriented first-year Bachelor of Science in Entertainment and Multimedia Computing (Gamification and Design) student at CIIT College of Innovation and Integrated Technology with hands-on experience in C++ and Java software development, relational database architecture (MySQL/MariaDB), and interactive UI/UX design. Combines strong technical fundamentals in procedural programming, file I/O persistence, and 3NF database normalization with event coordination, design thinking, and visual communication skills. Seeking internship or entry-level opportunities in game programming, software development, or database/systems support.
+          </p>
+        </div>
+
+        <!-- Certifications & Training Grid -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#04e2b9]">Certifications &amp; Training</h4>
+            <span class="text-[11px] font-mono text-[#e7f1ff]/55">Verified Credentials</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Cert 1 -->
+            <div class="bg-[#030c23]/85 rounded-xl border border-[#04e2b9]/30 p-4 flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#04e2b9]">Simplilearn SkillUP</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[#04e2b9]/15 text-[#04e2b9]">ID: 11113694</span>
+                </div>
+                <h5 class="text-sm font-bold text-[#e7f1ff] mt-1">Getting Started with Java Hibernate Basics</h5>
+              </div>
+              <div class="text-xs text-[#e7f1ff]/65 flex items-center justify-between pt-2 border-t border-[#e7f1ff]/10">
+                <span>Issued: December 2, 2026</span>
+                <span class="text-[#04e2b9] font-semibold">ORM &amp; Java</span>
+              </div>
+            </div>
+
+            <!-- Cert 2 -->
+            <div class="bg-[#030c23]/85 rounded-xl border border-[#ff9fbe]/30 p-4 flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#ff9fbe]">Simplilearn SkillUP</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[#ff9fbe]/15 text-[#ff9fbe]">ID: 11112920</span>
+                </div>
+                <h5 class="text-sm font-bold text-[#e7f1ff] mt-1">Design Thinking for Beginners</h5>
+              </div>
+              <div class="text-xs text-[#e7f1ff]/65 flex items-center justify-between pt-2 border-t border-[#e7f1ff]/10">
+                <span>Issued: December 2, 2026</span>
+                <span class="text-[#ff9fbe] font-semibold">UX &amp; Ideation</span>
+              </div>
+            </div>
+
+            <!-- Cert 3 -->
+            <div class="bg-[#030c23]/85 rounded-xl border border-[#04e2b9]/30 p-4 flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#04e2b9]">Simplilearn SkillUP</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[#04e2b9]/15 text-[#04e2b9]">ID: 11112630</span>
+                </div>
+                <h5 class="text-sm font-bold text-[#e7f1ff] mt-1">Canva For Beginners</h5>
+              </div>
+              <div class="text-xs text-[#e7f1ff]/65 flex items-center justify-between pt-2 border-t border-[#e7f1ff]/10">
+                <span>Issued: December 2, 2026</span>
+                <span class="text-[#04e2b9] font-semibold">Visual Design</span>
+              </div>
+            </div>
+
+            <!-- Cert 4: Cisco NetAcad -->
+            <div class="bg-[#030c23]/85 rounded-xl border border-[#ff9fbe]/30 p-4 flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#ff9fbe]">Cisco Networking Academy</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[#ff9fbe]/15 text-[#ff9fbe]">Ongoing</span>
+                </div>
+                <h5 class="text-sm font-bold text-[#e7f1ff] mt-1">NetAcad Technical Track</h5>
+                <p class="text-xs text-[#e7f1ff]/75 mt-1">JavaScript Essentials, Python Essentials, Introduction to Cybersecurity, and Digital Awareness.</p>
+              </div>
+              <div class="text-xs text-[#e7f1ff]/65 flex items-center justify-between pt-2 border-t border-[#e7f1ff]/10">
+                <span>2026 – Present</span>
+                <span class="text-[#ff9fbe] font-semibold">Scripting &amp; Security</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Technical Skills Two-Column Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Education -->
+          <div class="bg-[#030c23]/75 rounded-xl border border-[#e7f1ff]/12 p-4 space-y-3.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#ff9fbe]">Education</h4>
+            <div class="space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="text-sm font-bold text-[#e7f1ff]">CIIT College of Innovation and Integrated Technology</div>
+                <span class="text-[11px] font-mono text-[#04e2b9] shrink-0">2026 – Present</span>
+              </div>
+              <div class="text-xs text-[#ff9fbe] font-medium">BS in Entertainment and Multimedia Computing (Gamification &amp; Design)</div>
+              <p class="text-xs text-[#e7f1ff]/70 leading-relaxed pt-1">
+                <strong>Relevant Coursework:</strong> Computer Programming 1 (C++ &amp; Java), Information Management (Relational Databases &amp; SQL), Introduction to Computing &amp; Web Design, Purposive Communication, Self-Development &amp; Goal Setting.
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-[#e7f1ff]/10 space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="text-sm font-bold text-[#e7f1ff]">University of the Cordilleras</div>
+                <span class="text-[11px] font-mono text-[#e7f1ff]/60 shrink-0">Prior Credits</span>
+              </div>
+              <div class="text-xs text-[#04e2b9] font-medium">Undergraduate Engineering Studies (Mechatronics Engineering Track)</div>
+              <p class="text-xs text-[#e7f1ff]/70 leading-relaxed pt-1">
+                Completed foundational mathematics, general education, and introductory computing requirements.
+              </p>
+            </div>
+          </div>
+
+          <!-- Technical Skills -->
+          <div class="bg-[#030c23]/75 rounded-xl border border-[#e7f1ff]/12 p-4 space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#04e2b9]">Technical Skills</h4>
+            <div class="space-y-2.5 text-xs">
+              <div>
+                <span class="font-bold text-[#ff9fbe]">Programming &amp; Frameworks:</span>
+                <span class="text-[#e7f1ff]/80"> Java, Java Hibernate (ORM Basics), C++, SQL, HTML5, CSS3, JavaScript (Foundational), Python (Foundational)</span>
+              </div>
+              <div>
+                <span class="font-bold text-[#04e2b9]">Database &amp; Backend Tools:</span>
+                <span class="text-[#e7f1ff]/80"> MySQL, MariaDB, phpMyAdmin, XAMPP, Entity-Relationship Diagramming (ERDPlus), 1NF–3NF Normalization, Role-Based Access Control (RBAC)</span>
+              </div>
+              <div>
+                <span class="font-bold text-[#ff9fbe]">Design &amp; Productivity:</span>
+                <span class="text-[#e7f1ff]/80"> Canva Pro, Wix, Figma / Design Thinking Frameworks, Visual Studio Code, Apache NetBeans, Git &amp; GitHub, Microsoft Excel / Google Sheets, Google Docs</span>
+              </div>
+              <div>
+                <span class="font-bold text-[#04e2b9]">Core Competencies:</span>
+                <span class="text-[#e7f1ff]/80"> Object-Oriented &amp; Procedural Logic, CSV File Serialization &amp; Exception Handling, SQL Joins &amp; Subqueries, Flowchart &amp; Algorithm Design, Technical Documentation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership, Creative Experience & Languages -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 bg-[#030c23]/75 rounded-xl border border-[#e7f1ff]/12 p-4 space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#ff9fbe]">Leadership, Events &amp; Creative Experience</h4>
+            <div class="space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="text-sm font-bold text-[#e7f1ff]">Student Symposium Co-Organizer &amp; Operations Lead</div>
+                <span class="text-[11px] font-mono text-[#04e2b9] shrink-0">Nov 2026</span>
+              </div>
+              <div class="text-xs text-[#04e2b9]">CIIT College of Innovation and Integrated Technology • <em>"Glued to the Screen: Coping Mechanisms in Modern Times"</em></div>
+              <p class="text-xs text-[#e7f1ff]/75 leading-relaxed">
+                Managed cross-committee progress trackers, coordinated speaker and participant workflows, and automated digital certificate generation using Canva and Autocrat.
+              </p>
+            </div>
+            <div class="pt-2.5 border-t border-[#e7f1ff]/10 space-y-1">
+              <div class="text-sm font-bold text-[#e7f1ff]">ParaVen Personal Portfolio &amp; Visual Branding</div>
+              <p class="text-xs text-[#e7f1ff]/75 leading-relaxed">
+                Designed and published a personal brand identity, business card system, and responsive web portfolio using Canva and Wix.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-[#030c23]/75 rounded-xl border border-[#e7f1ff]/12 p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#04e2b9]">Languages</h4>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-[#071536] border border-[#04e2b9]/30 text-[#e7f1ff]">English (Fluent)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#071536] border border-[#ff9fbe]/30 text-[#e7f1ff]">Filipino / Tagalog (Native)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#071536] border border-[#e7f1ff]/20 text-[#e7f1ff]/85">Ilocano / Kankanaey / Ibaloi (Conversational)</span>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-[#e7f1ff]/10 space-y-1">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#ff9fbe]">Work Style &amp; Strengths</h4>
+              <p class="text-xs text-[#e7f1ff]/75 leading-relaxed">
+                High conscientiousness, methodical visual problem-solving, calm execution under deadlines, and collaborative team documentation.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -747,33 +989,10 @@ if (action == 1) { // Sword Attack (20 dmg)
       <div class="flex items-center gap-3">
         <a href="https://drive.google.com/drive/u/0/folders/1txK3j1Ot1KpjOaAFFyWzXZ7quc2TC4yP" target="_blank" rel="noopener noreferrer" class="text-[#04e2b9] hover:underline font-medium">Google Drive Portfolio ↗</a>
         <span>•</span>
-        <span>GitHub Pages Ready</span>
+        <a href="./Bea Kate D. Dulagan - CV.pdf" target="_blank" rel="noopener noreferrer" class="text-[#ff9fbe] hover:underline font-medium">CV PDF ↗</a>
       </div>
     </div>
   </footer>
-
-  <!-- GitHub Pages Quick-Host Modal -->
-  <div id="deployModal" class="hidden fixed inset-0 z-50 bg-[#030c23]/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#071536] rounded-2xl border border-[#04e2b9]/35 max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-[#e7f1ff]">Publish on GitHub Pages in 3 Steps</h3>
-        <button onclick="toggleDeployModal(false)" class="text-[#e7f1ff]/60 hover:text-[#ff9fbe] text-xl font-bold leading-none">&times;</button>
-      </div>
-      <ol class="text-xs text-[#e7f1ff]/80 space-y-2 list-decimal list-inside leading-relaxed">
-        <li>Create a public GitHub repository (e.g., <code class="font-mono bg-[#030c23] text-[#04e2b9] px-1.5 py-0.5 rounded">bsemc-cs-portfolio</code>) and upload this <code class="font-mono bg-[#030c23] text-[#04e2b9] px-1.5 py-0.5 rounded">index.html</code> file to the root folder alongside your <code class="font-mono bg-[#030c23] text-[#ff9fbe] px-1.5 py-0.5 rounded">CS001</code>, <code class="font-mono bg-[#030c23] text-[#ff9fbe] px-1.5 py-0.5 rounded">CS102</code>, and <code class="font-mono bg-[#030c23] text-[#ff9fbe] px-1.5 py-0.5 rounded">CS105</code> folders.</li>
-        <li>Open your repository <strong>Settings &rarr; Pages</strong>.</li>
-        <li>Under <strong>Build and deployment &rarr; Branch</strong>, select <code class="font-mono bg-[#030c23] text-[#04e2b9] px-1.5 py-0.5 rounded">main</code> and <code class="font-mono bg-[#030c23] text-[#04e2b9] px-1.5 py-0.5 rounded">/ (root)</code>, then click <strong>Save</strong>. Your interactive portfolio will go live at <code class="font-mono text-[#ff9fbe]">https://&lt;username&gt;.github.io/bsemc-cs-portfolio/</code>.</li>
-      </ol>
-      <div class="terminal-box rounded-xl p-3 font-mono text-[11px] text-[#04e2b9] overflow-x-auto">
-        git add index.html README.md CS001-Intro-to-Computing CS102-Computer-Programming-1 CS105-Information-Management<br/>
-        git commit -m "Publish interactive CS001, CS102, CS105 portfolio"<br/>
-        git push -u origin main
-      </div>
-      <div class="flex justify-end">
-        <button onclick="toggleDeployModal(false)" class="px-4 py-2 rounded-lg bg-[#04e2b9] text-[#030c23] text-xs font-bold hover:brightness-110 transition">Got it</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-[#071536] text-[#04e2b9] text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-[#04e2b9]/40">
@@ -811,10 +1030,6 @@ if (action == 1) { // Sword Attack (20 dmg)
     function toggleCode(id) {
       const el = document.getElementById(id);
       if (el) el.classList.toggle('hidden');
-    }
-
-    function toggleDeployModal(show) {
-      document.getElementById('deployModal').classList.toggle('hidden', !show);
     }
 
     function copySnippet(elementId) {
